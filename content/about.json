@@ -1,6 +1,7 @@
 {
-  "photo": "profile.jpg",
   "name": "Arkansh Sharma",
+  "title": "MBBS student · Clinical neurology & computational neuroscience",
+  "photo": "images/profile.jpg",
   "bio": "I am based at Government Medical College, Chennai, India, working at the intersection of clinical neurology, computational neuroscience, and data science. I'm particularly interested in using quantitative and computational approaches to understand neurological disease, from identifying early, clinically meaningful biomarkers to developing models that can improve classification, prediction, and ultimately patient care. Alongside primary research, I work extensively with systematic reviews, meta-analyses, and network meta-analyses to synthesize evidence across complex clinical questions.",
   "contacts": [
     {
@@ -40,21 +41,21 @@
       "degree": "Bachelor of Medicine, Bachelor of Surgery (MBBS) — In progress",
       "place": "Government Medical College, Omandurar, Chennai, India",
       "note": "",
-      "image": "college.png"
+      "image": "images/college.png"
     },
     {
       "period": "Apr 2020 – Jul 2022",
       "degree": "Higher Secondary Education (Class XII), CBSE",
       "place": "Bharatiya Vidya Bhavan's Mehta Vidyalaya, New Delhi, India",
       "note": "",
-      "image": "school 2.png"
+      "image": "images/school-2.png"
     },
     {
       "period": "Apr 2017 – Mar 2020",
       "degree": "Secondary Education (Class X), CBSE",
       "place": "Father Agnel School, Vaishali, Uttar Pradesh, India",
       "note": "",
-      "image": "school.png"
+      "image": "images/school.png"
     }
   ],
   "research": [
@@ -63,14 +64,14 @@
       "role": "Research Intern",
       "place": "Albers Lab, Department of Neurology, Harvard Medical School & Massachusetts General Hospital, Boston, USA",
       "note": "Supervisor: Mark W. Albers, MD, PhD. Co-Supervisors: Benoit Jobin, PhD; Priyanka Sinha, PhD.",
-      "image": "Harvard.png"
+      "image": "images/Harvard.png"
     },
     {
       "period": "2025 – Present",
       "role": "Remote Collaborator",
       "place": "Altalib Lab, Department of Neurology, Yale School of Medicine, New Haven, USA",
       "note": "Supervisor: Poojith Nuthalapati, MD.",
-      "image": "Yale.png"
+      "image": "images/Yale.png"
     }
   ],
   "awards": [
@@ -79,28 +80,28 @@
       "title": "AAIC Full Scholarship",
       "place": "Alzheimer's Association International Conference (AAIC) 2026, London, UK",
       "note": "Full scholarship covering travel, accommodation, and registration (~£2,500) for oral presentation, July 12–15, 2026.",
-      "image": "aaic.png"
+      "image": "images/aaic.png"
     },
     {
       "period": "2024 – 2025",
       "title": "Impact Scholars Program",
       "place": "Neuromatch Academy",
       "note": "Selected for a 6-month internship.",
-      "image": "match.png"
+      "image": "images/match.png"
     },
     {
       "period": "2024",
       "title": "Full Scholarship — Computational Neuroscience Course",
       "place": "Neuromatch Academy",
       "note": "",
-      "image": "match.png"
+      "image": "images/match.png"
     },
     {
       "period": "2024",
       "title": "Full Scholarship — Computational Psychiatry Course",
       "place": "University of Zurich",
       "note": "",
-      "image": "zurich.png"
+      "image": "images/zurich.png"
     }
   ]
 }

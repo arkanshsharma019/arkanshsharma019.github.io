@@ -1,0 +1,38 @@
+[
+  {
+    "id": "aria-risk-monoclonal-antibodies-nma",
+    "file": "post1.json",
+    "date": "2026-09-05",
+    "summary": "How a JAMA Neurology article read on a metro ride became a penalized likelihood network meta-analysis of ARIA across anti-amyloid antibodies.",
+    "paper_title": "Comparative risk of amyloid-related imaging abnormalities with anti–amyloid-β monoclonal antibodies: A systematic review and penalized likelihood network meta-analysis of randomized trials",
+    "journal": "Journal of Alzheimer's Disease",
+    "doi": "10.1177/13872877261466097"
+  },
+  {
+    "id": "headache-burden-epilepsy-meta-analysis",
+    "file": "post2.json",
+    "date": "2026-09-10",
+    "summary": "Seventy studies, a new way to classify headache in epilepsy, and an eight-person team across time zones: headache affects two in five people with epilepsy.",
+    "paper_title": "Burden of headache among people with epilepsy: A systematic review and meta-analysis",
+    "journal": "Seizure",
+    "doi": "10.1016/j.seizure.2026.02.015"
+  },
+  {
+    "id": "glymphatic-dysfunction-epilepsy-meta-analysis",
+    "file": "post3.json",
+    "date": "2026-10-03",
+    "summary": "Following DTI-ALPS from traumatic brain injury to epilepsy, why it is only a proxy for glymphatic function, and the journal debate I lost.",
+    "paper_title": "Glymphatic system dysfunction in epilepsy: a systematic review and meta-analysis",
+    "journal": "Epilepsy & Behavior",
+    "doi": "10.1016/j.yebeh.2026.111141"
+  },
+  {
+    "id": "glp1-receptor-agonists-parkinsons-nma",
+    "file": "post4.json",
+    "date": "2026-10-04",
+    "summary": "Racing a wave of new GLP-1 papers in Parkinson's disease, and how a reviewer's push to count adverse events made ours the most complete.",
+    "paper_title": "Efficacy of GLP-1 receptor agonists in Parkinson’s disease: a systematic review and exploratory network meta-analysis of randomized controlled trials",
+    "journal": "Neurological Sciences",
+    "doi": "10.1007/s10072-026-08929-1"
+  }
+]
