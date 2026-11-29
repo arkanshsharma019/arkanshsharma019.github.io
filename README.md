@@ -16,7 +16,7 @@ The stories behind my papers: how each systematic review or meta-analysis went f
 | `images/`, `media/` | Pictures, logos, the home-page video and its poster frame |
 | `assets/` | `style.css` (design, incl. dark mode), `site.js` (small interactions), `favicon.svg` |
 | `build.py` | Turns `content/` into the finished website in `_site/` (not committed) |
-| `.github/workflows/pages.yml` | Runs `build.py` and publishes to GitHub Pages on every push to `main` |
+| `.github/workflows/pages.yml` | On every push to `main`: runs `build.py` and pushes the result to the `gh-pages` branch, which GitHub Pages serves. Don't edit `gh-pages` by hand. |
 
 ## Add a new post
 
