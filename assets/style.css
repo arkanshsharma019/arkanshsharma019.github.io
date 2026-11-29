@@ -53,6 +53,9 @@ header.masthead{
   transition:box-shadow .35s ease, border-bottom-color .35s ease, background-color .25s ease;
 }
 body.is-home header.masthead{position:relative;}
+/* reading progress (post pages): fills along the header's bottom edge as you read */
+.read-progress{position:absolute; left:0; right:0; bottom:-1px; height:3px; pointer-events:none;}
+.read-progress span{display:block; height:100%; background:linear-gradient(90deg,var(--signal),var(--pulse)); transform-origin:0 50%; transform:scaleX(0); border-radius:0 2px 2px 0;}
 header.masthead.is-elevated{box-shadow:0 10px 28px -14px var(--shadow); border-bottom-color:transparent;}
 .masthead-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px 20px; padding-bottom:18px; transition:padding .3s ease;}
 header.masthead.is-elevated .masthead-row{padding-bottom:12px;}

@@ -74,6 +74,23 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  /* ---- reading progress bar (post pages) ---- */
+  var bar = document.getElementById('read-progress-bar');
+  var story = document.querySelector('.post-body') || document.querySelector('.post');
+  if(bar && story){
+    var paint = function(){
+      var r = story.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var done = total > 0 ? -r.top / total : 1;
+      done = Math.min(Math.max(done, 0), 1);
+      bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
+    };
+    paint();
+    window.addEventListener('scroll', paint, {passive:true});
+    window.addEventListener('resize', paint, {passive:true});
+    window.addEventListener('load', paint);
+  }
+
   /* ---- home hero video ---- */
   var hero = document.getElementById('video-hero');
   var inner = document.getElementById('video-hero-inner');

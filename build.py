@@ -169,6 +169,7 @@ def page(*, path: str, title: str, description: str, body: str, active: str = ""
     </div>
     <div class="masthead-meta"><span>{post_count} {'post' if post_count == 1 else 'posts'}</span></div>
   </div>
+  {'<div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>' if 'is-post' in body_class else ''}
 </header>
 <main id="main">
 {body}
@@ -340,7 +341,7 @@ def build_post(p, older, newer, count):
         jsonld["citation"] = {"@type": "ScholarlyArticle", "name": p.get("paper_title"), "url": doi_url,
                               "isPartOf": {"@type": "Periodical", "name": p.get("journal")}}
     return page(path=p["url"], title=p["title"], description=p["summary"], body=body, active="archive",
-                image=p["image"], og_type="article", jsonld=jsonld, post_count=count)
+                image=p["image"], og_type="article", jsonld=jsonld, body_class="is-post", post_count=count)
 
 
 def cv_item(period, title, place, note, image):
