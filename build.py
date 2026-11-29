@@ -122,7 +122,7 @@ def page(*, path: str, title: str, description: str, body: str, active: str = ""
         for key, label, href in (("home", "Home", "/"), ("archive", "Archive", "/archive/"), ("about", "About", "/about/"))
     )
     about = load("about.json")
-    contacts = about.get("contacts", []) + [{"label": "RSS", "href": "/feed.xml"}]
+    contacts = about.get("contacts", [])
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -236,7 +236,7 @@ def load_posts():
 
 
 def entry_html(p, i) -> str:
-    journal = f'<span>{esc(p["journal"])}</span>' if p.get("journal") else ""
+    journal = f'<span class="entry-journal">{esc(p["journal"])}</span>' if p.get("journal") else ""
     return f"""
     <article class="entry">
       <div class="entry-num" aria-hidden="true">{i + 1:02d}</div>
