@@ -78,10 +78,16 @@
   var bar = document.getElementById('read-progress-bar');
   var story = document.querySelector('.post-body') || document.querySelector('.post');
   if(bar && story){
+    /* measure the text only: start at the first paragraph (skip the graphical
+       abstract), with "read" meaning it has passed under the sticky header,
+       and finish when the last line reaches the bottom of the screen */
+    var startEl = story.querySelector(':scope > :not(figure)') || story;
     var paint = function(){
-      var r = story.getBoundingClientRect();
-      var total = r.height - window.innerHeight;
-      var done = total > 0 ? -r.top / total : 1;
+      var top = masthead ? masthead.getBoundingClientRect().bottom : 0;
+      var start = startEl.getBoundingClientRect().top;
+      var end = story.getBoundingClientRect().bottom;
+      var total = (end - start) - (window.innerHeight - top);
+      var done = total > 0 ? (top - start) / total : (end <= window.innerHeight ? 1 : 0);
       done = Math.min(Math.max(done, 0), 1);
       bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
     };
