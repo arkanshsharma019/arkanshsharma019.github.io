@@ -84,17 +84,17 @@ nav.primary-nav a:hover,nav.primary-nav a.active{color:var(--ink);}
 html:not(.js) nav.primary-nav a.active{background:var(--paper-raised);}
 @media (max-width:420px){ nav.primary-nav a{padding:8px 12px;} }
 
-.theme-toggle{width:42px; height:42px; border-radius:50%; border:1.6px solid var(--rule); background:var(--paper); color:var(--ink-soft);
-  display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:color .2s ease, border-color .2s ease;}
-.theme-toggle:hover{color:var(--ink); border-color:var(--ink-soft);}
-.theme-toggle svg{width:19px; height:19px; fill:currentColor;}
-.theme-toggle .i-moon{display:block;} .theme-toggle .i-sun{display:none;}
-:root[data-theme="dark"] .theme-toggle .i-moon{display:none;}
-:root[data-theme="dark"] .theme-toggle .i-sun{display:block;}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .theme-toggle .i-moon{display:none;}
-  :root:not([data-theme="light"]) .theme-toggle .i-sun{display:block;}
-}
+/* dark-mode switch: a pill with a round knob; knob left = light, right = dark */
+.theme-toggle{--knob-x:0px; position:relative; flex:none; width:58px; height:30px; padding:0; border-radius:999px;
+  border:1.6px solid var(--ink); background:var(--paper); cursor:pointer;
+  transition:background-color .25s ease, border-color .25s ease;}
+.theme-toggle .knob{position:absolute; top:50%; left:3px; width:20px; height:20px; margin-top:-10px; border-radius:50%;
+  background:var(--ink); transform:translateX(var(--knob-x));
+  transition:transform .28s cubic-bezier(.3,.7,.2,1), background-color .25s ease;}
+.theme-toggle:hover .knob{box-shadow:0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent);}
+:root[data-theme="dark"] .theme-toggle{--knob-x:28.8px;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-toggle{--knob-x:28.8px;} }
+@media (prefers-reduced-motion: reduce){ .theme-toggle, .theme-toggle .knob{transition:none;} }
 
 /* ---------------- home ---------------- */
 .page-top{padding-top:40px;}

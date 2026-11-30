@@ -24,7 +24,7 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   function labelToggle(){
-    if(toggle) toggle.setAttribute('aria-label', effectiveTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    if(toggle) toggle.setAttribute('aria-checked', effectiveTheme() === 'dark' ? 'true' : 'false');
   }
   if(toggle){
     labelToggle();

@@ -106,8 +106,6 @@ def contact_links(contacts, cls="contact-icons") -> str:
 # ---------------------------------------------------------------- page shell
 THEME_BOOT = """<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>"""
 
-SUN = '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>'
-MOON = '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>'
 
 
 def page(*, path: str, title: str, description: str, body: str, active: str = "", image: str | None = None,
@@ -164,7 +162,7 @@ def page(*, path: str, title: str, description: str, body: str, active: str = ""
       </a>
       <div class="masthead-actions">
         <nav class="primary-nav" id="primary-nav" aria-label="Main"><span class="nav-pill" id="nav-pill" aria-hidden="true"></span>{nav}</nav>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">{SUN}{MOON}</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="knob" aria-hidden="true"></span></button>
       </div>
     </div>
     <div class="masthead-meta"><span>{post_count} {'post' if post_count == 1 else 'posts'}</span></div>
