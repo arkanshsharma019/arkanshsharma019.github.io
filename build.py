@@ -430,7 +430,17 @@ def research_map_html():
     by_area = {a["id"]: [it for it in items if it["area"] == a["id"]] for a in areas}
     # A–Z by name; "Beyond neurology" always last
     areas = sorted((a for a in areas if by_area[a["id"]]), key=lambda a: (a["id"] == "beyond", a["name"].lower()))
-    stories = {p["id"]: p["url"] for p in load_posts()}
+    posts_by_id = {p["id"]: p for p in load_posts()}
+    stories = {k: p["url"] for k, p in posts_by_id.items()}
+
+    def story_thumb(it):
+        p = posts_by_id.get(it.get("story"))
+        if not p or not p.get("image"):
+            return ""
+        t = "images/thumbs/" + Path(p["image"]).stem + ".jpg"
+        src = t if (ROOT / t).exists() else p["image"]
+        return f'<a class="area-thumb" href="{p["url"]}" tabindex="-1" aria-hidden="true">{img_tag(src, "", "")}</a>'
+
 
     # ---- list (left) ----
     rows = []
@@ -445,8 +455,9 @@ def research_map_html():
             title = f'<a href="{esc(href)}" target="_blank" rel="noopener">{esc(it["title"])}</a>' if href else esc(it["title"])
             story = f' <a class="area-story" href="{stories[it["story"]]}">Read the story →</a>' if it.get("story") in stories else ""
             kind = "Journal" if it["kind"] == "paper" else "Abstract"
-            lis.append(f'<li class="k-{it["kind"]}"><span class="area-li-mark" aria-hidden="true"></span><div>{title}'
-                       f'<span class="area-li-meta">{kind} · {esc(it["venue"])} · {it["year"]}</span>{story}</div></li>')
+            th = story_thumb(it)
+            lis.append(f'<li class="k-{it["kind"]}{" has-thumb" if th else ""}"><span class="area-li-mark" aria-hidden="true"></span><div>{title}'
+                       f'<span class="area-li-meta">{kind} · {esc(it["venue"])} · {it["year"]}</span>{story}</div>{th}</li>')
         rows.append(
             f'<li class="area-item a-{a["id"]}" data-area="{a["id"]}">'
             f'<button type="button" class="area-btn" aria-expanded="false" aria-controls="area-{a["id"]}">'
@@ -520,10 +531,10 @@ def research_map_html():
     return f"""
   <section class="work-map" id="research-areas" aria-labelledby="wm-h">
     <h2 id="wm-h">What I work on</h2>
-    <p class="wm-legend"><span class="lg"><span class="lg-dot" aria-hidden="true"></span>Journal papers ({n_papers})</span><span class="lg"><span class="lg-ring" aria-hidden="true"></span>Conference abstracts ({len(items) - n_papers})</span><span class="lg lg-hint">Click an area to see the work</span></p>
+    <p class="wm-legend"><span class="lg"><span class="lg-dot" aria-hidden="true"></span>Journal papers ({n_papers})</span><span class="lg"><span class="lg-ring" aria-hidden="true"></span>Conference abstracts ({len(items) - n_papers})</span></p>
     <div class="wm-grid">
       <ul class="area-list">{"".join(rows)}</ul>
-      <div class="wm-map" id="wm-map">{svg}<div class="wm-tip" id="wm-tip" role="status" aria-live="polite"></div></div>
+      <div class="wm-map" id="wm-map">{svg}<div class="wm-tip" id="wm-tip" role="status" aria-live="polite"></div><p class="lg-hint">Click an area to see the work</p></div>
     </div>
   </section>"""
 

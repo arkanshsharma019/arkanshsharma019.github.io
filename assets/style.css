@@ -243,7 +243,7 @@ html:not(.js) .chips{display:none;} /* filtering needs JS; without it every pape
 .lg-dot,.lg-ring{width:11px; height:11px; border-radius:50%; box-sizing:border-box;}
 .lg-dot{background:var(--ink-soft);}
 .lg-ring{border:1.8px solid var(--ink-soft);}
-.lg-hint{font-family:var(--mono); font-size:0.74rem;}
+.wm-map .lg-hint{font-family:var(--mono); font-size:0.74rem; color:var(--ink-soft); text-align:right; margin:6px 0 0;}
 .wm-grid{display:grid; grid-template-columns:minmax(320px,380px) minmax(0,1fr); gap:28px; align-items:start;}
 
 .area-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule);}
@@ -260,6 +260,9 @@ html:not(.js) .chips{display:none;} /* filtering needs JS; without it every pape
 html:not(.js) .area-detail{display:block;}
 .area-detail ul{list-style:none; margin:0; padding:0; display:grid; gap:12px;}
 .area-detail li{display:grid; grid-template-columns:14px minmax(0,1fr); gap:10px; font-size:0.93rem; line-height:1.45;}
+.area-detail li.has-thumb{grid-template-columns:14px minmax(0,1fr) 96px;}
+.area-detail a.area-thumb{display:block; align-self:start; aspect-ratio:3/2; border-radius:8px; overflow:hidden; background:#FFFFFF; border:1px solid var(--rule); background-image:none;}
+.area-thumb img{width:100%; height:100%; object-fit:contain; display:block;}
 .area-li-mark{width:9px; height:9px; border-radius:50%; margin-top:6px; background:var(--c);}
 .k-abstract .area-li-mark{background:transparent; border:1.6px solid var(--c); width:9px; height:9px; box-sizing:border-box;}
 .area-detail a{color:var(--ink); text-decoration:none; background-image:linear-gradient(currentColor,currentColor); background-size:0 1px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .2s ease, color .15s ease;}
