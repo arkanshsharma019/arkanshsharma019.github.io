@@ -255,8 +255,13 @@ def entry_html(p, i) -> str:
     tags = "".join(f'<span class="entry-tag">{esc(t)}</span>' for t in topics)
     tags = f'<div class="entry-tags">{tags}</div>' if tags else ""
     data = " ".join(slugify(t) for t in topics)
+    thumb = ""
+    if p.get("image"):
+        t = "images/thumbs/" + Path(p["image"]).stem + ".jpg"
+        src = t if (ROOT / t).exists() else p["image"]
+        thumb = f'<div class="entry-thumb" aria-hidden="true">{img_tag(src, "", "")}</div>'
     return f"""
-    <article class="entry" data-topics="{data}">
+    <article class="entry{' has-thumb' if thumb else ''}" data-topics="{data}">
       <div class="entry-num" aria-hidden="true">{i + 1:02d}</div>
       <div class="entry-main">
         <h3 class="entry-title"><a href="{p['url']}">{esc(p['title'])}</a></h3>
@@ -264,6 +269,7 @@ def entry_html(p, i) -> str:
         <div class="entry-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time><span>{p['minutes']} min read</span>{journal}</div>
         {tags}
       </div>
+      {thumb}
     </article>"""
 
 

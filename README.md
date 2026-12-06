@@ -66,3 +66,7 @@ Four DOIs in the October 2026 CV are wrong; the site uses the correct ones found
 - IL-6 inhibitors in NMOSD: 10.1212/WNL.0000000000216721 (CV is missing a digit)
 - Primary CNS lymphoma (SOHO): 10.1016/S2152-2650(25)02227-X (CV has a placeholder)
 - SIRI in SAH: 10.1016/j.jns.2025.125495 (CV reuses the ARIA DOI, 10.1016/j.jns.2025.125187, which belongs to the ARIA abstract)
+
+## Post thumbnails
+
+In the Home and Archive lists, a post that has a graphical abstract (its first image) shows a thumbnail on the right (above the title on phones). Thumbnails are small copies in `images/thumbs/<same name>.jpg` (640px wide); if one is missing the build falls back to the full image. For a new post, make the thumbnail the same way, or just leave it and the full image is used.
