@@ -12,7 +12,7 @@ The stories behind my papers: how each systematic review or meta-analysis went f
 | `content/posts.json` | The list of posts: id (used in the URL), file, date, one-line summary, topics, paper title, journal, DOI |
 | `content/post1.json` … | One file per post: story title, date and body blocks |
 | `content/research.json` | The "What I work on" map on the About page: areas, then one entry per paper/abstract (area, kind `paper` or `abstract`, title, venue, year, `doi` or `url`, optional `story` = a post id, optional `"show": false` to hide) |
-| `content/about.json` | About page: name, title line, bio, contact links, research / education / awards |
+| `content/about.json` | About page: name, title line, bio, contact links, and the tabs research / education / awards / media (News & Media: add `period`, `title`, `place` = outlet, `note`, `url`). Logos live in `images/logos/` as trimmed square PNGs on a transparent background |
 | `content/site.json` | Site name, address, description, and the Google Search Console code |
 | `images/`, `media/` | Pictures, logos, the home-page video and its poster frame |
 | `assets/` | `style.css` (design, incl. dark mode), `site.js` (small interactions), `favicon.svg` |
@@ -54,6 +54,8 @@ Then open http://localhost:8000.
 - Old links (`/Research-Blog/#post/...`) are sent to the new pages by the small `Research-Blog` redirect repo and by `assets/site.js`.
 
 ## Research map ("What I work on", About page)
+
+Areas are sorted A–Z by name automatically (in `build.py`), with "Beyond neurology" always last; the map goes clockwise from the top in the same order.
 
 Built from `content/research.json` (8 areas; 17 journal papers, 26 abstracts from the October 2026 CV; GBD work left out for now).
 To add work: add one entry to `items` and push. The map, counts and lists redraw themselves.

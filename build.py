@@ -376,8 +376,9 @@ def build_post(p, older, newer, count):
                 image=p["image"], og_type="article", jsonld=jsonld, body_class="is-post", post_count=count)
 
 
-def cv_item(period, title, place, note, image):
-    logo = img_tag(image, f"{place} logo", "cv-logo") if image else ""
+def cv_item(period, title, place, note, image, url=None):
+    logo = (f'<span class="cv-logo">{img_tag(image, f"{place} logo", "")}</span>') if image else ""
+    link = f'<a class="cv-link" href="{esc(url)}" target="_blank" rel="noopener">Read the article →</a>' if url else ""
     return f"""
       <div class="cv-item">
         <div class="cv-period">{logo}<span>{esc(period)}</span></div>
@@ -385,6 +386,7 @@ def cv_item(period, title, place, note, image):
           <h3>{esc(title)}</h3>
           <p class="cv-place">{esc(place)}</p>
           {f'<p class="cv-note">{esc(note)}</p>' if note else ''}
+          {link}
         </div>
       </div>"""
 
@@ -415,7 +417,8 @@ def research_map_html():
     for idx, it in enumerate(items):
         it["_i"] = idx
     by_area = {a["id"]: [it for it in items if it["area"] == a["id"]] for a in areas}
-    areas = [a for a in areas if by_area[a["id"]]]
+    # A–Z by name; "Beyond neurology" always last
+    areas = sorted((a for a in areas if by_area[a["id"]]), key=lambda a: (a["id"] == "beyond", a["name"].lower()))
     stories = {p["id"]: p["url"] for p in load_posts()}
 
     # ---- list (left) ----
@@ -515,17 +518,28 @@ def research_map_html():
 
 
 
+TAB_SHORT = {"research": "Research", "media": "Media"}   # shorter labels on phones
+
+
+def tab_label(key, label):
+    short = TAB_SHORT.get(key)
+    if not short:
+        return esc(label)
+    return f'<span class="l-long">{esc(label)}</span><span class="l-short">{esc(short)}</span>'
+
+
 def build_about(count):
     a = load("about.json")
     tabs = [
         ("research", "Research Experience", a.get("research"), lambda r: cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"))),
         ("education", "Education", a.get("education"), lambda r: cv_item(r["period"], r["degree"], r["place"], r.get("note"), r.get("image"))),
         ("awards", "Awards", a.get("awards"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"))),
+        ("media", "News & Media", a.get("media"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"), r.get("url"))),
     ]
     tabs = [t for t in tabs if t[2]]
     tab_buttons = "".join(
         f'<button type="button" class="cv-tab{" active" if i == 0 else ""}" role="tab" id="tab-{k}" aria-controls="panel-{k}" '
-        f'aria-selected="{"true" if i == 0 else "false"}"><span class="tab-label">{lbl}</span></button>'
+        f'aria-selected="{"true" if i == 0 else "false"}"><span class="tab-label">{tab_label(k, lbl)}</span></button>'
         for i, (k, lbl, _, _) in enumerate(tabs))
     panels = "".join(
         f'<section class="cv-panel{" active" if i == 0 else ""}" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}">'

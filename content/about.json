@@ -41,21 +41,21 @@
       "degree": "Bachelor of Medicine, Bachelor of Surgery (MBBS) — In progress",
       "place": "Government Medical College, Omandurar, Chennai, India",
       "note": "",
-      "image": "images/college.png"
+      "image": "images/logos/gmc-omandurar.png"
     },
     {
       "period": "Apr 2020 – Jul 2022",
       "degree": "Higher Secondary Education (Class XII), CBSE",
       "place": "Bharatiya Vidya Bhavan's Mehta Vidyalaya, New Delhi, India",
       "note": "",
-      "image": "images/school-2.png"
+      "image": "images/logos/bvb-mehta.png"
     },
     {
       "period": "Apr 2017 – Mar 2020",
       "degree": "Secondary Education (Class X), CBSE",
       "place": "Father Agnel School, Vaishali, Uttar Pradesh, India",
       "note": "",
-      "image": "images/school.png"
+      "image": "images/logos/father-agnel.png"
     }
   ],
   "research": [
@@ -64,14 +64,14 @@
       "role": "Research Intern",
       "place": "Albers Lab, Department of Neurology, Harvard Medical School & Massachusetts General Hospital, Boston, USA",
       "note": "Supervisor: Mark W. Albers, MD, PhD. Co-Supervisors: Benoit Jobin, PhD; Priyanka Sinha, PhD.",
-      "image": "images/Harvard.png"
+      "image": "images/logos/harvard.png"
     },
     {
       "period": "2025 – Present",
       "role": "Remote Collaborator",
       "place": "Altalib Lab, Department of Neurology, Yale School of Medicine, New Haven, USA",
       "note": "Supervisor: Poojith Nuthalapati, MD.",
-      "image": "images/Yale.png"
+      "image": "images/logos/yale.png"
     }
   ],
   "awards": [
@@ -80,28 +80,44 @@
       "title": "AAIC Full Scholarship",
       "place": "Alzheimer's Association International Conference (AAIC) 2026, London, UK",
       "note": "Full scholarship covering travel, accommodation, and registration (~£2,500) for oral presentation, July 12–15, 2026.",
-      "image": "images/aaic.png"
+      "image": "images/logos/aaic.png"
     },
     {
       "period": "2024 – 2025",
       "title": "Impact Scholars Program",
       "place": "Neuromatch Academy",
       "note": "Selected for a 6-month internship.",
-      "image": "images/match.png"
+      "image": "images/logos/neuromatch.png"
     },
     {
       "period": "2024",
       "title": "Full Scholarship — Computational Neuroscience Course",
       "place": "Neuromatch Academy",
       "note": "",
-      "image": "images/match.png"
+      "image": "images/logos/neuromatch.png"
     },
     {
       "period": "2024",
       "title": "Full Scholarship — Computational Psychiatry Course",
       "place": "University of Zurich",
       "note": "",
-      "image": "images/zurich.png"
+      "image": "images/logos/uzh.png"
+    }
+  ],
+  "media": [
+    {
+      "period": "10 Jun 2026",
+      "title": "Trends Identified in Post–Ischemic Stroke Headache",
+      "place": "DocWire News",
+      "note": "Coverage of our systematic review and meta-analysis of 50 studies (53,191 participants), which found a 21.1% pooled prevalence of headache after ischemic stroke. Presented at the 2026 American Headache Society Annual Scientific Meeting; I am the first author.",
+      "url": "https://www.docwirenews.com/post/trends-and-provenance-identified-in-post-ischemic-stroke-headache"
+    },
+    {
+      "period": "24 Nov 2025",
+      "title": "Software will tell you how much risk you have of Alzheimer's",
+      "place": "Amar Ujala (Lucknow)",
+      "note": "Coverage of a KGMC-led study that built a machine-learning tool from data on 52,537 people (about 82% accuracy) to estimate Alzheimer's risk. I am one of the study authors.",
+      "url": "https://www.amarujala.com/lucknow/software-will-tell-you-how-much-risk-you-have-of-alzheimers-lucknow-news-c-13-1-vns1028-1485838-2025-11-24"
     }
   ]
 }
