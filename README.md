@@ -69,4 +69,4 @@ Four DOIs in the October 2026 CV are wrong; the site uses the correct ones found
 
 ## Post thumbnails
 
-In the Home and Archive lists, a post that has a graphical abstract (its first image) shows a thumbnail on the right (above the title on phones). Thumbnails are small copies in `images/thumbs/<same name>.jpg` (640px wide); if one is missing the build falls back to the full image. For a new post, make the thumbnail the same way, or just leave it and the full image is used.
+In the Home and Archive lists, a post that has a graphical abstract (its first image) shows a thumbnail on the left, between the number and the text (above the title on phones). Thumbnails are small copies in `images/thumbs/<same name>.jpg` (640px wide); if one is missing the build falls back to the full image. For a new post, make the thumbnail the same way, or just leave it and the full image is used.
