@@ -135,7 +135,8 @@
       "kind": "abstract",
       "title": "Risk of amyloid-related imaging abnormalities with FDA-approved anti-amyloid monoclonal antibodies",
       "venue": "J Neurol Sci (WCN 2025)",
-      "year": 2025
+      "year": 2025,
+      "doi": "10.1016/j.jns.2025.125187"
     },
     {
       "area": "dementia",
@@ -231,7 +232,8 @@
       "kind": "abstract",
       "title": "Prognostic value of the Systemic Inflammatory Response Index in subarachnoid hemorrhage",
       "venue": "J Neurol Sci",
-      "year": 2025
+      "year": 2025,
+      "doi": "10.1016/j.jns.2025.125495"
     },
     {
       "area": "stroke",
@@ -326,14 +328,16 @@
       "kind": "paper",
       "title": "Dose-dependent effects of arimoclomol in ALS: insights from a network meta-analysis (letter)",
       "venue": "Neurological Sciences",
-      "year": 2025
+      "year": 2025,
+      "doi": "10.1007/s10072-025-08401-6"
     },
     {
       "area": "neuroimmunology",
       "kind": "abstract",
       "title": "Efficacy and safety of IL-6 inhibitors in neuromyelitis optica spectrum disorder: a network meta-analysis",
       "venue": "AAN 2026",
-      "year": 2026
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000216721"
     },
     {
       "area": "neuroimmunology",
@@ -364,7 +368,8 @@
       "kind": "abstract",
       "title": "Pharmacological and radiotherapy interventions in primary CNS lymphoma: a network meta-analysis",
       "venue": "SOHO 2025",
-      "year": 2025
+      "year": 2025,
+      "doi": "10.1016/S2152-2650(25)02227-X"
     },
     {
       "area": "beyond",

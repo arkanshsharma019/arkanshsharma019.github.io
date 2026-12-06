@@ -59,8 +59,8 @@ Built from `content/research.json` (17 journal papers, 26 abstracts from the Oct
 To add work: add one entry to `items` and push. The map, counts and lists redraw themselves.
 Kind `paper` = filled dot, `abstract` = ring. Every DOI was checked against Crossref (Dec 2026).
 
-Shown without a link until a correct DOI is supplied (the CV's DOI is broken or duplicated):
-- Arimoclomol in ALS (letter, Neurol Sci 2025): DOI cut off
-- IL-6 inhibitors in NMOSD (AAN 2026): DOI missing a digit
-- Primary CNS lymphoma (SOHO 2025): DOI is a placeholder
-- ARIA with FDA-approved antibodies (JNS) and SIRI in SAH (JNS): both list 10.1016/j.jns.2025.125187
+Four DOIs in the October 2026 CV are wrong; the site uses the correct ones found on Crossref (update the CV too):
+- Arimoclomol in ALS: 10.1007/s10072-025-08401-6 (CV has it cut off)
+- IL-6 inhibitors in NMOSD: 10.1212/WNL.0000000000216721 (CV is missing a digit)
+- Primary CNS lymphoma (SOHO): 10.1016/S2152-2650(25)02227-X (CV has a placeholder)
+- SIRI in SAH: 10.1016/j.jns.2025.125495 (CV reuses the ARIA DOI, 10.1016/j.jns.2025.125187, which belongs to the ARIA abstract)
