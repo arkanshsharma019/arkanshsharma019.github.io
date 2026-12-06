@@ -168,6 +168,44 @@
     });
   }
 
+  /* ---- archive: filter papers by topic (?topic=epilepsy is shareable) ---- */
+  var chipBox = document.querySelector('.chips');
+  if(chipBox){
+    var chips = Array.prototype.slice.call(chipBox.querySelectorAll('.chip'));
+    var entries = Array.prototype.slice.call(document.querySelectorAll('#entries .entry'));
+    var status = document.getElementById('filter-status');
+    var applyTopic = function(topic, animate){
+      var chip = chipBox.querySelector('.chip[data-topic="' + topic + '"]') || chips[0];
+      topic = chip.getAttribute('data-topic');
+      chips.forEach(function(c){
+        var on = c === chip;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var shown = 0;
+      entries.forEach(function(e){
+        var match = topic === 'all' || (' ' + e.getAttribute('data-topics') + ' ').indexOf(' ' + topic + ' ') > -1;
+        e.classList.toggle('is-hidden', !match);
+        e.classList.remove('is-entering');
+        if(match){
+          shown++;
+          if(animate && !reduceMotion){ void e.offsetWidth; e.classList.add('is-entering'); }
+        }
+      });
+      if(status) status.textContent = shown + (shown === 1 ? ' paper' : ' papers') + ' shown';
+      return topic;
+    };
+    var params = new URLSearchParams(location.search);
+    applyTopic(params.get('topic') || 'all', false);
+    chipBox.addEventListener('click', function(e){
+      var c = e.target.closest('.chip');
+      if(!c) return;
+      var topic = applyTopic(c.getAttribute('data-topic'), true);
+      var url = topic === 'all' ? location.pathname : location.pathname + '?topic=' + topic;
+      try{ history.replaceState(null, '', url); }catch(err){}
+    });
+  }
+
   /* ---- copy / share link ---- */
   document.addEventListener('click', function(e){
     var btn = e.target.closest('[data-copy]');

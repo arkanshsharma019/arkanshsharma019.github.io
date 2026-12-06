@@ -234,15 +234,24 @@ def load_posts():
     return posts
 
 
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower().replace("'", "")).strip("-")
+
+
 def entry_html(p, i) -> str:
     journal = f'<span class="entry-journal">{esc(p["journal"])}</span>' if p.get("journal") else ""
+    topics = p.get("topics", [])
+    tags = "".join(f'<span class="entry-tag">{esc(t)}</span>' for t in topics)
+    tags = f'<div class="entry-tags">{tags}</div>' if tags else ""
+    data = " ".join(slugify(t) for t in topics)
     return f"""
-    <article class="entry">
+    <article class="entry" data-topics="{data}">
       <div class="entry-num" aria-hidden="true">{i + 1:02d}</div>
       <div class="entry-main">
         <h3 class="entry-title"><a href="{p['url']}">{esc(p['title'])}</a></h3>
         <p class="entry-summary">{esc(p['summary'])}</p>
         <div class="entry-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time><span>{p['minutes']} min read</span>{journal}</div>
+        {tags}
       </div>
     </article>"""
 
@@ -280,10 +289,25 @@ def build_home(posts):
 
 
 def build_archive(posts):
+    # topic chips: "All" first, then each topic, most papers first
+    counts = {}
+    for p in posts:
+        for t in p.get("topics", []):
+            counts[t] = counts.get(t, 0) + 1
+    order = sorted(counts, key=lambda t: (-counts[t], t))
+    chips = [f'<button type="button" class="chip active" data-topic="all" aria-pressed="true">All <span>{len(posts)}</span></button>']
+    chips += [f'<button type="button" class="chip" data-topic="{slugify(t)}" aria-pressed="false">{esc(t)} <span>{counts[t]}</span></button>'
+              for t in order]
+    paper_word = "paper" if len(posts) == 1 else "papers"
     body = f"""
 <section class="wrap list-section page-top">
-  <div class="list-header"><h1>Archive</h1><span>{len(posts)} total</span></div>
-  <div class="entries">{list_html(posts)}</div>
+  <header class="archive-head">
+    <p class="kicker">Archive · {len(posts)} {paper_word}</p>
+    <h1>The story behind every paper</h1>
+    <div class="chips" role="group" aria-label="Filter by topic">{''.join(chips)}</div>
+  </header>
+  <p class="sr-only" id="filter-status" aria-live="polite"></p>
+  <div class="entries" id="entries">{list_html(posts)}</div>
 </section>"""
     return page(path="/archive/", title="Archive", description=f"All posts on {SITE['title']}: the stories behind {SITE['author']}'s papers.",
                 body=body, active="archive", post_count=len(posts))

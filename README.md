@@ -9,7 +9,7 @@ The stories behind my papers: how each systematic review or meta-analysis went f
 
 | Path | What it is |
 |---|---|
-| `content/posts.json` | The list of posts: id (used in the URL), file, date, one-line summary, paper title, journal, DOI |
+| `content/posts.json` | The list of posts: id (used in the URL), file, date, one-line summary, topics, paper title, journal, DOI |
 | `content/post1.json` … | One file per post: story title, date and body blocks |
 | `content/about.json` | About page: name, title line, bio, contact links, research / education / awards |
 | `content/site.json` | Site name, address, description, and the Google Search Console code |
@@ -35,7 +35,8 @@ The stories behind my papers: how each systematic review or meta-analysis went f
    }
    ```
    A paragraph that starts with `•` becomes a bullet list.
-3. Add an entry to `content/posts.json` with `id`, `file`, `date`, `summary`, `paper_title`, `journal`, `doi`.
+3. Add an entry to `content/posts.json` with `id`, `file`, `date`, `summary`, `topics`, `paper_title`, `journal`, `doi`.
+   `topics` is a list such as `["Epilepsy", "Headache"]`. Each topic becomes a filter button on the Archive page, with a count, so reuse an existing topic name when it fits. A new name makes a new button automatically.
 4. Commit and push (or edit on github.com). The site rebuilds itself within about a minute.
 
 ## Preview on this Mac
