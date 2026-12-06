@@ -309,6 +309,8 @@ html.js .cv-panel-title{position:absolute; width:1px; height:1px; overflow:hidde
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cv-logo{background:#F5F1E8; border-color:transparent;} }
 .cv-link{display:inline-block; margin-top:10px; font-size:0.9rem; color:var(--signal); text-decoration:none; border-bottom:1px solid currentColor;}
 .cv-link:hover{opacity:.8;}
+.cv-site{display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-left:10px; width:34px; height:24px; border:1px solid var(--rule); border-radius:6px; color:var(--ink-soft); background:var(--paper-raised); transition:color .15s ease, border-color .15s ease;}
+.cv-site:hover,.cv-site:focus-visible{color:var(--ink); border-color:var(--ink-soft);}
 .cv-item h3{font-size:1.05rem; font-weight:500; margin:0 0 5px; line-height:1.35;}
 .cv-place{font-size:0.88rem; color:var(--signal); margin:0 0 8px;}
 .cv-note{color:var(--ink-soft); font-size:0.95rem; line-height:1.6; margin:0; max-width:62ch;}

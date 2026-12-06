@@ -64,14 +64,16 @@
       "role": "Research Intern",
       "place": "Albers Lab, Department of Neurology, Harvard Medical School & Massachusetts General Hospital, Boston, USA",
       "note": "Supervisor: Mark W. Albers, MD, PhD. Co-Supervisors: Benoit Jobin, PhD; Priyanka Sinha, PhD.",
-      "image": "images/logos/harvard.png"
+      "image": "images/logos/harvard.png",
+      "link": "https://www.alberslab.org"
     },
     {
       "period": "2025 – Present",
       "role": "Remote Collaborator",
       "place": "Altalib Lab, Department of Neurology, Yale School of Medicine, New Haven, USA",
       "note": "Supervisor: Poojith Nuthalapati, MD.",
-      "image": "images/logos/yale.png"
+      "image": "images/logos/yale.png",
+      "link": "https://www.altaliblab.com/"
     }
   ],
   "awards": [

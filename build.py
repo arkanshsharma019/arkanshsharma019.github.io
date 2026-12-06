@@ -376,14 +376,19 @@ def build_post(p, older, newer, count):
                 image=p["image"], og_type="article", jsonld=jsonld, body_class="is-post", post_count=count)
 
 
-def cv_item(period, title, place, note, image, url=None):
+LINK_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
+             'stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>'
+             '<path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>')
+
+
+def cv_item(period, title, place, note, image, url=None, site=None):
     logo = (f'<span class="cv-logo">{img_tag(image, f"{place} logo", "")}</span>') if image else ""
     link = f'<a class="cv-link" href="{esc(url)}" target="_blank" rel="noopener">Read the article →</a>' if url else ""
     return f"""
       <div class="cv-item">
         <div class="cv-period">{logo}<span>{esc(period)}</span></div>
         <div>
-          <h3>{esc(title)}</h3>
+          <h3>{esc(title)}{f' <a class="cv-site" href="{esc(site)}" target="_blank" rel="noopener" aria-label="{esc(place.split(",")[0])} website" title="{esc(place.split(",")[0])} website">{LINK_ICON}</a>' if site else ''}</h3>
           <p class="cv-place">{esc(place)}</p>
           {f'<p class="cv-note">{esc(note)}</p>' if note else ''}
           {link}
@@ -531,7 +536,7 @@ def tab_label(key, label):
 def build_about(count):
     a = load("about.json")
     tabs = [
-        ("research", "Research Experience", a.get("research"), lambda r: cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"))),
+        ("research", "Research Experience", a.get("research"), lambda r: cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"), site=r.get("link"))),
         ("education", "Education", a.get("education"), lambda r: cv_item(r["period"], r["degree"], r["place"], r.get("note"), r.get("image"))),
         ("awards", "Awards", a.get("awards"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"))),
         ("media", "News & Media", a.get("media"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"), r.get("url"))),
