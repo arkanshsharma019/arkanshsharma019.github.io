@@ -11,6 +11,7 @@ The stories behind my papers: how each systematic review or meta-analysis went f
 |---|---|
 | `content/posts.json` | The list of posts: id (used in the URL), file, date, one-line summary, topics, paper title, journal, DOI |
 | `content/post1.json` … | One file per post: story title, date and body blocks |
+| `content/research.json` | The "What I work on" map on the About page: areas, then one entry per paper/abstract (area, kind `paper` or `abstract`, title, venue, year, `doi` or `url`, optional `story` = a post id, optional `"show": false` to hide) |
 | `content/about.json` | About page: name, title line, bio, contact links, research / education / awards |
 | `content/site.json` | Site name, address, description, and the Google Search Console code |
 | `images/`, `media/` | Pictures, logos, the home-page video and its poster frame |
@@ -51,3 +52,15 @@ Then open http://localhost:8000.
 - Every page has its own title, description, share preview, and structured data. `sitemap.xml`, `robots.txt` and `feed.xml` (RSS) are generated.
 - To verify ownership in Google Search Console, put the code from the "HTML tag" method into `"google_site_verification"` in `content/site.json`, then push.
 - Old links (`/Research-Blog/#post/...`) are sent to the new pages by the small `Research-Blog` redirect repo and by `assets/site.js`.
+
+## Research map ("What I work on", About page)
+
+Built from `content/research.json` (17 journal papers, 26 abstracts from the October 2026 CV; GBD work left out for now).
+To add work: add one entry to `items` and push. The map, counts and lists redraw themselves.
+Kind `paper` = filled dot, `abstract` = ring. Every DOI was checked against Crossref (Dec 2026).
+
+Shown without a link until a correct DOI is supplied (the CV's DOI is broken or duplicated):
+- Arimoclomol in ALS (letter, Neurol Sci 2025): DOI cut off
+- IL-6 inhibitors in NMOSD (AAN 2026): DOI missing a digit
+- Primary CNS lymphoma (SOHO 2025): DOI is a placeholder
+- ARIA with FDA-approved antibodies (JNS) and SIRI in SAH (JNS): both list 10.1016/j.jns.2025.125187

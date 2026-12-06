@@ -13,6 +13,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 import struct
@@ -389,6 +390,124 @@ def cv_item(period, title, place, note, image):
       </div>"""
 
 
+# ---------------------------------------------------------------- research map (About page)
+AREA_SHORT = {"epilepsy": "Epilepsy & sleep", "dementia": "Dementia", "movement": "Movement",
+              "stroke": "Stroke", "headache": "Headache", "neuroimmunology": "Neuroimmunology", "beyond": "Beyond neurology"}
+NUM_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
+
+
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def item_link(it):
+    if it.get("doi"):
+        return f"https://doi.org/{it['doi']}"
+    return it.get("url")
+
+
+def research_map_html():
+    """'What I work on': area list + radial network map, drawn from content/research.json."""
+    path = CONTENT / "research.json"
+    if not path.exists():
+        return ""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    areas = data["areas"]
+    items = [it for it in data["items"] if it.get("show", True)]
+    for idx, it in enumerate(items):
+        it["_i"] = idx
+    by_area = {a["id"]: [it for it in items if it["area"] == a["id"]] for a in areas}
+    areas = [a for a in areas if by_area[a["id"]]]
+    stories = {p["id"]: p["url"] for p in load_posts()}
+
+    # ---- list (left) ----
+    rows = []
+    for a in areas:
+        its = by_area[a["id"]]
+        n_p = sum(1 for it in its if it["kind"] == "paper")
+        n_a = len(its) - n_p
+        counts = " · ".join(x for x in (plural(n_p, "paper") if n_p else "", plural(n_a, "abstract") if n_a else "") if x)
+        lis = []
+        for it in sorted(its, key=lambda x: (x["kind"] != "paper", -x["year"])):
+            href = item_link(it)
+            title = f'<a href="{esc(href)}" target="_blank" rel="noopener">{esc(it["title"])}</a>' if href else esc(it["title"])
+            story = f' <a class="area-story" href="{stories[it["story"]]}">Read the story →</a>' if it.get("story") in stories else ""
+            kind = "Journal" if it["kind"] == "paper" else "Abstract"
+            lis.append(f'<li class="k-{it["kind"]}"><span class="area-li-mark" aria-hidden="true"></span><div>{title}'
+                       f'<span class="area-li-meta">{kind} · {esc(it["venue"])} · {it["year"]}</span>{story}</div></li>')
+        rows.append(
+            f'<li class="area-item a-{a["id"]}" data-area="{a["id"]}">'
+            f'<button type="button" class="area-btn" aria-expanded="false" aria-controls="area-{a["id"]}">'
+            f'<span class="area-dot" aria-hidden="true"></span><span class="area-name">{esc(a["name"])}</span>'
+            f'<span class="area-count">{counts}</span></button>'
+            f'<div class="area-detail" id="area-{a["id"]}"><ul>{"".join(lis)}</ul></div></li>')
+
+    # ---- map (right): centre node, one cluster per area ----
+    W, H, CX, CY, R, CR = 920, 690, 460, 345, 212, 64
+    parts = []
+    n = len(areas)
+    for k, a in enumerate(areas):
+        ang = math.radians(-90 + k * 360 / n)
+        ux, uy = math.cos(ang), math.sin(ang)
+        hx, hy = CX + R * ux, CY + R * uy
+        its = sorted(by_area[a["id"]], key=lambda x: x["kind"] != "paper")
+        inner, outer = its[:6], its[6:]
+        dots, spokes = [], []
+        reach = 0
+        for ring, (rad, group) in enumerate(((31, inner), (55, outer))):
+            if not group:
+                continue
+            reach = rad
+            off = math.pi / len(group) * (ring % 2)
+            for j, it in enumerate(group):
+                t = ang + math.pi + off + 2 * math.pi * j / len(group)
+                x, y = hx + rad * math.cos(t), hy + rad * math.sin(t)
+                spokes.append(f'<line x1="{hx:.1f}" y1="{hy:.1f}" x2="{x:.1f}" y2="{y:.1f}"/>')
+                label = f'{it["title"]} ({it["venue"]}, {it["year"]})'
+                shape = (f'<circle class="dot paper" cx="{x:.1f}" cy="{y:.1f}" r="9"/>' if it["kind"] == "paper"
+                         else f'<circle class="dot ring" cx="{x:.1f}" cy="{y:.1f}" r="6.5"/>')
+                href = item_link(it)
+                attrs = (f'data-title="{esc(it["title"])}" data-meta="{"Journal paper" if it["kind"] == "paper" else "Abstract"} · {esc(it["venue"])} · {it["year"]}"')
+                if href:
+                    dots.append(f'<a class="node" href="{esc(href)}" target="_blank" rel="noopener" {attrs} aria-label="{esc(label)}">{shape}</a>')
+                else:
+                    dots.append(f'<g class="node" tabindex="0" role="img" {attrs} aria-label="{esc(label)}">{shape}</g>')
+        # dotted spoke from the centre circle to the hub
+        sx, sy = CX + (CR + 6) * ux, CY + (CR + 6) * uy
+        ex, ey = CX + (R - reach - 10) * ux, CY + (R - reach - 10) * uy
+        # label, pushed outward past the cluster
+        lx, ly = hx + (reach + 24) * ux, hy + (reach + 24) * uy
+        anchor = "start" if ux > 0.3 else "end" if ux < -0.3 else "middle"
+        ly += 6 if abs(ux) > 0.3 else (-4 if uy < 0 else 16)
+        parts.append(
+            f'<g class="cluster a-{a["id"]}" data-area="{a["id"]}">'
+            f'<line class="spoke" x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/>'
+            f'<g class="links">{"".join(spokes)}</g>'
+            f'<circle class="hub" cx="{hx:.1f}" cy="{hy:.1f}" r="3.2"/>'
+            f'{"".join(dots)}'
+            f'<text class="cluster-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">{esc(AREA_SHORT.get(a["id"], a["name"]))}</text>'
+            f'</g>')
+    centre = data.get("centre", "Network meta-analysis").upper().split(" ", 1)
+    svg = (f'<svg class="wm-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Map of research areas: filled dots are journal papers, rings are conference abstracts">'
+           f'{"".join(parts)}'
+           f'<g class="centre"><circle cx="{CX}" cy="{CY}" r="{CR}"/>'
+           f'<text x="{CX}" y="{CY - 4}" text-anchor="middle">{esc(centre[0])}</text>'
+           f'<text x="{CX}" y="{CY + 14}" text-anchor="middle">{esc(centre[1] if len(centre) > 1 else "")}</text></g></svg>')
+    n_papers = sum(1 for it in items if it["kind"] == "paper")
+    word = NUM_WORDS[n] if n < len(NUM_WORDS) else str(n)
+    return f"""
+  <section class="work-map" id="research-areas" aria-labelledby="wm-h">
+    <p class="kicker">What I work on</p>
+    <h2 id="wm-h">{word} corners of neurology, one method</h2>
+    <p class="wm-lede">Most of my questions come from the clinic: of all the treatments we have, which actually works best? Network meta-analysis lets me compare them all at once. <strong>Filled dots</strong> are journal papers ({n_papers}); <strong>rings</strong> are conference abstracts ({len(items) - n_papers}). Pick an area to see the work in it.</p>
+    <div class="wm-grid">
+      <ul class="area-list">{"".join(rows)}</ul>
+      <div class="wm-map" id="wm-map">{svg}<div class="wm-tip" id="wm-tip" role="status" aria-live="polite"></div></div>
+    </div>
+  </section>"""
+
+
+
 def build_about(count):
     a = load("about.json")
     tabs = [
@@ -417,6 +536,7 @@ def build_about(count):
       {contact_links(a.get('contacts'))}
     </div>
   </div>
+  {research_map_html()}
   <div class="cv-tabs" role="tablist" aria-label="CV sections"><span class="cv-tab-pill" aria-hidden="true"></span>{tab_buttons}</div>
   {panels}
 </section>"""

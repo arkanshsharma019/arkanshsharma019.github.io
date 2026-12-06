@@ -1,0 +1,378 @@
+{
+  "centre": "Network meta-analysis",
+  "areas": [
+    {
+      "id": "epilepsy",
+      "name": "Epilepsy & sleep"
+    },
+    {
+      "id": "dementia",
+      "name": "Dementia & cognition"
+    },
+    {
+      "id": "movement",
+      "name": "Movement disorders"
+    },
+    {
+      "id": "stroke",
+      "name": "Stroke & neurocritical care"
+    },
+    {
+      "id": "headache",
+      "name": "Headache"
+    },
+    {
+      "id": "neuroimmunology",
+      "name": "Neuroimmunology & neuromuscular"
+    },
+    {
+      "id": "beyond",
+      "name": "Beyond neurology"
+    }
+  ],
+  "items": [
+    {
+      "area": "epilepsy",
+      "kind": "paper",
+      "title": "Glymphatic system dysfunction in epilepsy: a systematic review and meta-analysis",
+      "venue": "Epilepsy & Behavior",
+      "year": 2026,
+      "doi": "10.1016/j.yebeh.2026.111141",
+      "story": "glymphatic-dysfunction-epilepsy-meta-analysis"
+    },
+    {
+      "area": "epilepsy",
+      "kind": "paper",
+      "title": "Burden of headache among people with epilepsy: a systematic review and meta-analysis",
+      "venue": "Seizure",
+      "year": 2026,
+      "doi": "10.1016/j.seizure.2026.02.015",
+      "story": "headache-burden-epilepsy-meta-analysis"
+    },
+    {
+      "area": "epilepsy",
+      "kind": "paper",
+      "title": "Dose-specific impact of omega-3 fatty acid in epilepsy: a dose-response network meta-analysis (letter)",
+      "venue": "Seizure",
+      "year": 2025,
+      "url": "https://www.seizure-journal.com/article/S1059-1311(25)00102-5/fulltext"
+    },
+    {
+      "area": "epilepsy",
+      "kind": "paper",
+      "title": "Comment on the meta-analysis comparing phenobarbital and valproate in generalized convulsive status epilepticus",
+      "venue": "Epilepsy Research",
+      "year": 2025,
+      "doi": "10.1016/j.eplepsyres.2025.107674"
+    },
+    {
+      "area": "epilepsy",
+      "kind": "paper",
+      "title": "Comment on GLP-1 receptor agonists in obstructive sleep apnea (Kow et al.)",
+      "venue": "Sleep Medicine",
+      "year": 2025,
+      "doi": "10.1016/j.sleep.2025.106708"
+    },
+    {
+      "area": "epilepsy",
+      "kind": "abstract",
+      "title": "Lipid alterations with antiepileptic drugs: a meta-analysis of their cardiovascular risk potential",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000217856"
+    },
+    {
+      "area": "dementia",
+      "kind": "paper",
+      "title": "Comparative risk of amyloid-related imaging abnormalities with anti-amyloid-β monoclonal antibodies: a penalized likelihood network meta-analysis",
+      "venue": "Journal of Alzheimer's Disease",
+      "year": 2026,
+      "doi": "10.1177/13872877261466097",
+      "story": "aria-risk-monoclonal-antibodies-nma"
+    },
+    {
+      "area": "dementia",
+      "kind": "paper",
+      "title": "Pharmacological and non-pharmacological management of sleep disturbances in Alzheimer's disease: a systematic review and meta-analysis",
+      "venue": "Journal of Alzheimer's Disease",
+      "year": 2026,
+      "doi": "10.1177/13872877261504983"
+    },
+    {
+      "area": "dementia",
+      "kind": "paper",
+      "title": "A lightweight machine learning tool for Alzheimer's disease prediction",
+      "venue": "Alzheimer's & Dementia: DADM",
+      "year": 2025,
+      "doi": "10.1002/dad2.70187"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Drug-specific effects of GLP-1 receptor agonists on dementia risk: a network meta-analysis",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000216715"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Automated classification of dementia stages from brain MRI using transfer learning with MobileNet",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000217481"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "The prevalence of neuropsychiatric symptoms in Alzheimer's disease: an updated meta-analysis",
+      "venue": "AAIC 2025",
+      "year": 2025,
+      "doi": "10.1002/alz.70857"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Risk of amyloid-related imaging abnormalities with FDA-approved anti-amyloid monoclonal antibodies",
+      "venue": "J Neurol Sci (WCN 2025)",
+      "year": 2025
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Interventions for cognitive enhancement in Down syndrome: a network meta-analysis",
+      "venue": "EAN 2026",
+      "year": 2026,
+      "doi": "10.1111/ene.70630"
+    },
+    {
+      "area": "movement",
+      "kind": "paper",
+      "title": "Efficacy of GLP-1 receptor agonists in Parkinson's disease: an exploratory network meta-analysis of randomized controlled trials",
+      "venue": "Neurological Sciences",
+      "year": 2026,
+      "doi": "10.1007/s10072-026-08929-1",
+      "story": "glp1-receptor-agonists-parkinsons-nma"
+    },
+    {
+      "area": "movement",
+      "kind": "paper",
+      "title": "Reader response: the effect of GLP-1RA on motor function in Parkinson disease",
+      "venue": "Neurology: Clinical Practice",
+      "year": 2026,
+      "doi": "10.1212/CPJ.0000000000200548"
+    },
+    {
+      "area": "movement",
+      "kind": "paper",
+      "title": "Comparative efficacy of dance therapies for Parkinson's disease: insights from a network meta-analysis (letter)",
+      "venue": "Parkinsonism & Related Disorders",
+      "year": 2025,
+      "doi": "10.1016/j.parkreldis.2025.107970"
+    },
+    {
+      "area": "movement",
+      "kind": "abstract",
+      "title": "Efficacy and safety of CVT-301 in Parkinson's disease: a network meta-analysis",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000216125"
+    },
+    {
+      "area": "movement",
+      "kind": "abstract",
+      "title": "Tyrosine kinase inhibitors in Parkinson's disease: a network meta-analysis",
+      "venue": "WCN 2025",
+      "year": 2025,
+      "doi": "10.1016/j.jns.2025.125296"
+    },
+    {
+      "area": "stroke",
+      "kind": "paper",
+      "title": "Comparative efficacy of tranexamic acid in aneurysmal subarachnoid hemorrhage: a network meta-analysis (letter)",
+      "venue": "Journal of Clinical Neuroscience",
+      "year": 2025,
+      "url": "https://www.sciencedirect.com/science/article/pii/S0967586825002759"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "Dose-specific effects of recombinant human prourokinase versus alteplase in acute ischemic stroke",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000216781"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "The safety and efficacy of prourokinase in acute ischemic stroke: a meta-analysis",
+      "venue": "WCN 2025",
+      "year": 2025,
+      "doi": "10.1016/j.jns.2025.125632"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "Intra-arterial thrombolysis after endovascular thrombectomy for large-vessel occlusion: a dose-wise network meta-analysis",
+      "venue": "ISC 2026",
+      "year": 2026,
+      "doi": "10.1161/str.57.suppl_1.WP002"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "Incidence and 5-year risk of cerebrovascular events and mortality in vertebrobasilar dolichoectasia",
+      "venue": "ISC 2026",
+      "year": 2026,
+      "doi": "10.1161/str.57.suppl_1.TP379"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "Prognostic value of the Systemic Inflammatory Response Index in subarachnoid hemorrhage",
+      "venue": "J Neurol Sci",
+      "year": 2025
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "PROACTIVE: pre-stroke physical activity and post-stroke outcomes",
+      "venue": "AAN 2025",
+      "year": 2025,
+      "doi": "10.1212/WNL.0000000000211106"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "Optimal amantadine dosing for neurological and functional recovery in traumatic brain injury",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000216801"
+    },
+    {
+      "area": "stroke",
+      "kind": "abstract",
+      "title": "Glymphatic system dysfunction in mild traumatic brain injury: a correlation meta-analysis",
+      "venue": "WCN 2025",
+      "year": 2025,
+      "doi": "10.1016/j.jns.2025.125496"
+    },
+    {
+      "area": "headache",
+      "kind": "paper",
+      "title": "Reconsidering correlation assumptions in meta-analyses of migraine prophylaxis",
+      "venue": "Neurological Sciences",
+      "year": 2025,
+      "doi": "10.1007/s10072-025-08202-x"
+    },
+    {
+      "area": "headache",
+      "kind": "abstract",
+      "title": "Prevalence and phenotypes of headache after ischemic stroke: a systematic review and meta-analysis",
+      "venue": "AHS 2026",
+      "year": 2026,
+      "doi": "10.1111/head.70117"
+    },
+    {
+      "area": "headache",
+      "kind": "abstract",
+      "title": "Eptinezumab and erenumab in chronic migraine with medication overuse headache: a network meta-analysis",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000212873"
+    },
+    {
+      "area": "headache",
+      "kind": "abstract",
+      "title": "Comparative efficacy of atogepant formulations for migraine: a frequentist and Bayesian network meta-analysis",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000215158"
+    },
+    {
+      "area": "headache",
+      "kind": "abstract",
+      "title": "Vitamin D supplementation in migraine treatment: a network meta-analysis",
+      "venue": "WCN 2025",
+      "year": 2025,
+      "doi": "10.1016/j.jns.2025.125246"
+    },
+    {
+      "area": "headache",
+      "kind": "abstract",
+      "title": "Migraine as a risk factor for primary open-angle glaucoma: an updated meta-analysis",
+      "venue": "AHS 2025",
+      "year": 2025,
+      "doi": "10.1111/head.14957"
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "paper",
+      "title": "Network meta-analysis of vitamin D supplementation in multiple sclerosis (letter)",
+      "venue": "Mult Scler Relat Disord",
+      "year": 2025,
+      "doi": "10.1016/j.msard.2025.106614"
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "paper",
+      "title": "Treatment comparisons for MS fatigue: a network meta-analysis (letter)",
+      "venue": "Mult Scler Relat Disord",
+      "year": 2025,
+      "doi": "10.1016/j.msard.2025.106618"
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "paper",
+      "title": "Dose-dependent effects of arimoclomol in ALS: insights from a network meta-analysis (letter)",
+      "venue": "Neurological Sciences",
+      "year": 2025
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "abstract",
+      "title": "Efficacy and safety of IL-6 inhibitors in neuromyelitis optica spectrum disorder: a network meta-analysis",
+      "venue": "AAN 2026",
+      "year": 2026
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "abstract",
+      "title": "Comparative efficacy of immunotherapies in MOG-IgG-associated disease: a graph-theoretical network meta-analysis",
+      "venue": "AAN 2026",
+      "year": 2026,
+      "doi": "10.1212/WNL.0000000000217873"
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "abstract",
+      "title": "Pharmacological interventions for transthyretin familial amyloid polyneuropathy: a network meta-analysis",
+      "venue": "AAN 2025",
+      "year": 2025,
+      "doi": "10.1212/WNL.0000000000211120"
+    },
+    {
+      "area": "beyond",
+      "kind": "paper",
+      "title": "Reflections: discovering purpose through NIRMAN, a journey beyond medicine",
+      "venue": "Indian Journal of Medical Ethics",
+      "year": 2025,
+      "doi": "10.20529/IJME.2025.097"
+    },
+    {
+      "area": "beyond",
+      "kind": "abstract",
+      "title": "Pharmacological and radiotherapy interventions in primary CNS lymphoma: a network meta-analysis",
+      "venue": "SOHO 2025",
+      "year": 2025
+    },
+    {
+      "area": "beyond",
+      "kind": "abstract",
+      "title": "Transcriptome-based risk modelling for survival stratification in acute myeloid leukemia",
+      "venue": "ASCO 2026",
+      "year": 2026,
+      "doi": "10.1200/JCO.2026.44.16_suppl.6533"
+    }
+  ]
+}

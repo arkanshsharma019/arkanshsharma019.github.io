@@ -206,6 +206,56 @@
     });
   }
 
+  /* ---- About: research map (list <-> map, tooltips) ---- */
+  var wm = document.getElementById('wm-map');
+  if(wm){
+    var tip = document.getElementById('wm-tip');
+    var areaItems = Array.prototype.slice.call(document.querySelectorAll('.area-item'));
+    var clusters = Array.prototype.slice.call(wm.querySelectorAll('.cluster'));
+    var focusArea = function(id){
+      areaItems.forEach(function(li){
+        var on = li.getAttribute('data-area') === id;
+        li.classList.toggle('open', on);
+        li.querySelector('.area-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      clusters.forEach(function(c){ c.classList.toggle('is-focus', c.getAttribute('data-area') === id); });
+      wm.classList.toggle('has-focus', !!id);
+    };
+    areaItems.forEach(function(li){
+      li.querySelector('.area-btn').addEventListener('click', function(){
+        focusArea(li.classList.contains('open') ? null : li.getAttribute('data-area'));
+      });
+    });
+    clusters.forEach(function(c){
+      c.querySelector('.cluster-label').addEventListener('click', function(){
+        var id = c.getAttribute('data-area');
+        var li = document.querySelector('.area-item[data-area="' + id + '"]');
+        var open = li && li.classList.contains('open');
+        focusArea(open ? null : id);
+        if(li && !open && window.innerWidth <= 900) li.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'});
+      });
+    });
+    var showTip = function(node){
+      var r = node.getBoundingClientRect(), m = wm.getBoundingClientRect();
+      tip.innerHTML = '';
+      tip.appendChild(document.createTextNode(node.getAttribute('data-title')));
+      var sm = document.createElement('small'); sm.textContent = node.getAttribute('data-meta'); tip.appendChild(sm);
+      var x = r.left - m.left + r.width / 2, y = r.top - m.top;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(Math.max(x - w / 2, 0), m.width - w);
+      var top = y - h - 10 < 0 ? r.bottom - m.top + 10 : y - h - 10;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+      tip.classList.add('show');
+    };
+    var hideTip = function(){ tip.classList.remove('show'); };
+    Array.prototype.forEach.call(wm.querySelectorAll('.node'), function(n){
+      n.addEventListener('mouseenter', function(){ showTip(n); });
+      n.addEventListener('focus', function(){ showTip(n); });
+      n.addEventListener('mouseleave', hideTip);
+      n.addEventListener('blur', hideTip);
+    });
+  }
+
   /* ---- copy / share link ---- */
   document.addEventListener('click', function(e){
     var btn = e.target.closest('[data-copy]');
