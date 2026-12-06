@@ -131,7 +131,6 @@ html:not(.js) .chips{display:none;} /* filtering needs JS; without it every pape
 .chip{font:inherit; font-size:0.98rem; color:var(--ink-soft); background:transparent; border:1.4px solid var(--rule); border-radius:999px;
   padding:9px 18px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; line-height:1.2;
   transition:color .18s ease, border-color .18s ease, background-color .18s ease, transform .12s ease;}
-.chip span{font-family:var(--mono); font-size:0.75rem; opacity:.7;}
 .chip:hover{color:var(--ink); border-color:var(--ink-soft);}
 .chip:active{transform:scale(.97);}
 .chip.active{background:var(--ink); border-color:var(--ink); color:var(--paper);}

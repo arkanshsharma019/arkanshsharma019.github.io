@@ -295,8 +295,8 @@ def build_archive(posts):
         for t in p.get("topics", []):
             counts[t] = counts.get(t, 0) + 1
     order = sorted(counts, key=lambda t: (-counts[t], t))
-    chips = [f'<button type="button" class="chip active" data-topic="all" aria-pressed="true">All <span>{len(posts)}</span></button>']
-    chips += [f'<button type="button" class="chip" data-topic="{slugify(t)}" aria-pressed="false">{esc(t)} <span>{counts[t]}</span></button>'
+    chips = [f'<button type="button" class="chip active" data-topic="all" aria-pressed="true">All</button>']
+    chips += [f'<button type="button" class="chip" data-topic="{slugify(t)}" aria-pressed="false">{esc(t)}</button>'
               for t in order]
     paper_word = "paper" if len(posts) == 1 else "papers"
     body = f"""
