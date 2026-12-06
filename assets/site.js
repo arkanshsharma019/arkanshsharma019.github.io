@@ -192,7 +192,7 @@
           if(animate && !reduceMotion){ void e.offsetWidth; e.classList.add('is-entering'); }
         }
       });
-      if(status) status.textContent = shown + (shown === 1 ? ' paper' : ' papers') + ' shown';
+      if(status) status.textContent = shown + (shown === 1 ? ' story' : ' stories') + ' shown';
       return topic;
     };
     var params = new URLSearchParams(location.search);

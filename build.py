@@ -176,7 +176,7 @@ def page(*, path: str, title: str, description: str, body: str, active: str = ""
         <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="knob" aria-hidden="true"></span></button>
       </div>
     </div>
-    <div class="masthead-meta"><span>{post_count} {'post' if post_count == 1 else 'posts'}</span></div>
+    <div class="masthead-meta"><span>{post_count} {'story' if post_count == 1 else 'stories'}</span></div>
   </div>
   {'<div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>' if 'is-post' in body_class else ''}
 </header>
@@ -315,7 +315,7 @@ def build_archive(posts):
     chips = [f'<button type="button" class="chip active" data-topic="all" aria-pressed="true">All</button>']
     chips += [f'<button type="button" class="chip" data-topic="{slugify(t)}" aria-pressed="false">{esc(t)}</button>'
               for t in order]
-    paper_word = "paper" if len(posts) == 1 else "papers"
+    paper_word = "story" if len(posts) == 1 else "stories"
     body = f"""
 <section class="wrap list-section page-top">
   <header class="archive-head">
