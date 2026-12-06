@@ -313,8 +313,7 @@ def build_archive(posts):
     body = f"""
 <section class="wrap list-section page-top">
   <header class="archive-head">
-    <p class="kicker">Archive · {len(posts)} {paper_word}</p>
-    <h1>The story behind every paper</h1>
+    <h1 class="kicker">Archive · {len(posts)} {paper_word}</h1>
     <div class="chips" role="group" aria-label="Filter by topic">{''.join(chips)}</div>
   </header>
   <p class="sr-only" id="filter-status" aria-live="polite"></p>
@@ -393,7 +392,6 @@ def cv_item(period, title, place, note, image):
 # ---------------------------------------------------------------- research map (About page)
 AREA_SHORT = {"epilepsy": "Epilepsy & sleep", "dementia": "Dementia", "movement": "Movement",
               "stroke": "Stroke", "headache": "Headache", "neuroimmunology": "Neuroimmunology", "beyond": "Beyond neurology"}
-NUM_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
 
 
 def plural(n, word):
@@ -487,19 +485,19 @@ def research_map_html():
             f'{"".join(dots)}'
             f'<text class="cluster-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">{esc(AREA_SHORT.get(a["id"], a["name"]))}</text>'
             f'</g>')
-    centre = data.get("centre", "Network meta-analysis").upper().split(" ", 1)
+    centre = data.get("centre", "Neurology").upper().split(" ", 1)
     svg = (f'<svg class="wm-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Map of research areas: filled dots are journal papers, rings are conference abstracts">'
            f'{"".join(parts)}'
            f'<g class="centre"><circle cx="{CX}" cy="{CY}" r="{CR}"/>'
-           f'<text x="{CX}" y="{CY - 4}" text-anchor="middle">{esc(centre[0])}</text>'
-           f'<text x="{CX}" y="{CY + 14}" text-anchor="middle">{esc(centre[1] if len(centre) > 1 else "")}</text></g></svg>')
+           + (f'<text x="{CX}" y="{CY - 4}" text-anchor="middle">{esc(centre[0])}</text>'
+              f'<text x="{CX}" y="{CY + 14}" text-anchor="middle">{esc(centre[1])}</text>' if len(centre) > 1
+              else f'<text class="solo" x="{CX}" y="{CY + 5}" text-anchor="middle">{esc(centre[0])}</text>')
+           + '</g></svg>')
     n_papers = sum(1 for it in items if it["kind"] == "paper")
-    word = NUM_WORDS[n] if n < len(NUM_WORDS) else str(n)
     return f"""
   <section class="work-map" id="research-areas" aria-labelledby="wm-h">
-    <p class="kicker">What I work on</p>
-    <h2 id="wm-h">{word} corners of neurology, one method</h2>
-    <p class="wm-lede">Most of my questions come from the clinic: of all the treatments we have, which actually works best? Network meta-analysis lets me compare them all at once. <strong>Filled dots</strong> are journal papers ({n_papers}); <strong>rings</strong> are conference abstracts ({len(items) - n_papers}). Pick an area to see the work in it.</p>
+    <h2 id="wm-h">What I work on</h2>
+    <p class="wm-legend"><span class="lg"><span class="lg-dot" aria-hidden="true"></span>Journal papers ({n_papers})</span><span class="lg"><span class="lg-ring" aria-hidden="true"></span>Conference abstracts ({len(items) - n_papers})</span><span class="lg lg-hint">Click an area to see the work</span></p>
     <div class="wm-grid">
       <ul class="area-list">{"".join(rows)}</ul>
       <div class="wm-map" id="wm-map">{svg}<div class="wm-tip" id="wm-tip" role="status" aria-live="polite"></div></div>
