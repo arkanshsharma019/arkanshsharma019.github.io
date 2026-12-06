@@ -382,6 +382,62 @@
       "venue": "ASCO 2026",
       "year": 2026,
       "doi": "10.1200/JCO.2026.44.16_suppl.6533"
+    },
+    {
+      "area": "beyond",
+      "kind": "paper",
+      "title": "Adolescent health across Asia Pacific, 2000–23: a systematic analysis for the Global Burden of Disease Study 2023",
+      "venue": "The Lancet Child & Adolescent Health (GBD collaborator)",
+      "year": 2026,
+      "doi": "10.1016/S2352-4642(26)00163-X"
+    },
+    {
+      "area": "beyond",
+      "kind": "paper",
+      "title": "Stillbirths at 22 and 28 weeks' gestation or longer for the states of India: findings from the Global Burden of Disease Study 2023",
+      "venue": "The Lancet Regional Health – Southeast Asia (GBD collaborator)",
+      "year": 2026,
+      "doi": "10.1016/j.lansea.2026.100819"
+    },
+    {
+      "area": "beyond",
+      "kind": "paper",
+      "title": "Global, regional, and national burden of HIV/AIDS, 1990–2023, with forecasted impacts of funding cuts through 2030 (GBD 2023)",
+      "venue": "The Lancet HIV (GBD collaborator)",
+      "year": 2026,
+      "doi": "10.1016/S2352-3018(26)00147-5"
+    },
+    {
+      "area": "beyond",
+      "kind": "abstract",
+      "title": "Burden of non-Hodgkin lymphoma in South Asia, 1990–2023: Global Burden of Disease Study 2023",
+      "venue": "ASCO 2026",
+      "year": 2026,
+      "doi": "10.1200/JCO.2026.44.16_suppl.e19086"
+    },
+    {
+      "area": "neuroimmunology",
+      "kind": "abstract",
+      "title": "Sex-specific trends in multiple sclerosis burden in India, 1990–2023: a GBD 2023 analysis",
+      "venue": "EAN 2026",
+      "year": 2026,
+      "doi": "10.1111/ene.70630"
+    },
+    {
+      "area": "epilepsy",
+      "kind": "abstract",
+      "title": "Long-term trends in idiopathic epilepsy in India: Global Burden of Disease Study, 1990–2023",
+      "venue": "EAN 2026",
+      "year": 2026,
+      "doi": "10.1111/ene.70630"
+    },
+    {
+      "area": "headache",
+      "kind": "abstract",
+      "title": "Long-term trends in headache disorders in the United States: prevalence and disability burden, 1990–2023",
+      "venue": "AHS 2026",
+      "year": 2026,
+      "doi": "10.1111/head.70117"
     }
   ]
 }

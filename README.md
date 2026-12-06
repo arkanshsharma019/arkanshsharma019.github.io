@@ -57,7 +57,7 @@ Then open http://localhost:8000.
 
 Areas are sorted A–Z by name automatically (in `build.py`), with "Beyond neurology" always last; the map goes clockwise from the top in the same order.
 
-Built from `content/research.json` (8 areas; 17 journal papers, 26 abstracts from the October 2026 CV; GBD work left out for now).
+Built from `content/research.json` (8 areas; 20 journal papers, 30 abstracts from the October 2026 CV, including GBD work: the three Lancet collaborator papers and the lymphoma abstract under Beyond neurology, the MS, epilepsy and headache GBD abstracts in their own areas).
 To add work: add one entry to `items` and push. The map, counts and lists redraw themselves.
 Kind `paper` = filled dot, `abstract` = ring. Every DOI was checked against Crossref (Dec 2026).
 
