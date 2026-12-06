@@ -12,7 +12,7 @@ The stories behind my papers: how each systematic review or meta-analysis went f
 | `content/posts.json` | The list of posts: id (used in the URL), file, date, one-line summary, topics, paper title, journal, DOI |
 | `content/post1.json` … | One file per post: story title, date and body blocks |
 | `content/research.json` | The "What I work on" map on the About page: areas, then one entry per paper/abstract (area, kind `paper` or `abstract`, title, venue, year, `doi` or `url`, optional `story` = a post id, optional `"show": false` to hide) |
-| `content/about.json` | About page: name, title line, bio, contact links, and the tabs research / education / awards / media (News & Media: add `period`, `title`, `place` = outlet, `note`, `url`). Logos live in `images/logos/` as trimmed square PNGs on a transparent background |
+| `content/about.json` | About page: name, title line, bio, contact links, and the tabs research / education / awards / media (News & Media: add `period`, `title`, `place` = outlet, `note`, `url`). Logos live in `images/logos/` as trimmed square PNGs on a transparent background. Harvard, Yale and UZH are public-domain versions from Wikimedia Commons (Harvard_University_shield.svg, Yale_University_Shield_1.svg, Uni_Zuerich_Siegel.svg) |
 | `content/site.json` | Site name, address, description, and the Google Search Console code |
 | `images/`, `media/` | Pictures, logos, the home-page video and its poster frame |
 | `assets/` | `style.css` (design, incl. dark mode), `site.js` (small interactions), `favicon.svg` |
