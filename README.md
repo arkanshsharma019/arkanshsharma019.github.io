@@ -55,7 +55,7 @@ Then open http://localhost:8000.
 
 ## Research map ("What I work on", About page)
 
-Built from `content/research.json` (17 journal papers, 26 abstracts from the October 2026 CV; GBD work left out for now).
+Built from `content/research.json` (8 areas; 17 journal papers, 26 abstracts from the October 2026 CV; GBD work left out for now).
 To add work: add one entry to `items` and push. The map, counts and lists redraw themselves.
 Kind `paper` = filled dot, `abstract` = ring. Every DOI was checked against Crossref (Dec 2026).
 

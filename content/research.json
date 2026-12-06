@@ -3,7 +3,11 @@
   "areas": [
     {
       "id": "epilepsy",
-      "name": "Epilepsy & sleep"
+      "name": "Epilepsy"
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep"
     },
     {
       "id": "dementia",
@@ -66,7 +70,7 @@
       "doi": "10.1016/j.eplepsyres.2025.107674"
     },
     {
-      "area": "epilepsy",
+      "area": "sleep",
       "kind": "paper",
       "title": "Comment on GLP-1 receptor agonists in obstructive sleep apnea (Kow et al.)",
       "venue": "Sleep Medicine",
@@ -91,7 +95,7 @@
       "story": "aria-risk-monoclonal-antibodies-nma"
     },
     {
-      "area": "dementia",
+      "area": "sleep",
       "kind": "paper",
       "title": "Pharmacological and non-pharmacological management of sleep disturbances in Alzheimer's disease: a systematic review and meta-analysis",
       "venue": "Journal of Alzheimer's Disease",

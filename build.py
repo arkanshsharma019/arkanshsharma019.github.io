@@ -390,7 +390,7 @@ def cv_item(period, title, place, note, image):
 
 
 # ---------------------------------------------------------------- research map (About page)
-AREA_SHORT = {"epilepsy": "Epilepsy & sleep", "dementia": "Dementia", "movement": "Movement",
+AREA_SHORT = {"epilepsy": "Epilepsy", "sleep": "Sleep", "dementia": "Dementia", "movement": "Movement",
               "stroke": "Stroke", "headache": "Headache", "neuroimmunology": "Neuroimmunology", "beyond": "Beyond neurology"}
 
 
@@ -441,9 +441,10 @@ def research_map_html():
             f'<div class="area-detail" id="area-{a["id"]}"><ul>{"".join(lis)}</ul></div></li>')
 
     # ---- map (right): centre node, one cluster per area ----
-    W, H, CX, CY, R, CR = 920, 690, 460, 345, 212, 64
+    W, H, CX, CY, R, CR = 900, 740, 450, 370, 245, 66
     parts = []
     n = len(areas)
+    xs, ys = [CX - CR, CX + CR], [CY - CR, CY + CR]   # track the drawing's extent for a tight viewBox
     for k, a in enumerate(areas):
         ang = math.radians(-90 + k * 360 / n)
         ux, uy = math.cos(ang), math.sin(ang)
@@ -452,7 +453,7 @@ def research_map_html():
         inner, outer = its[:6], its[6:]
         dots, spokes = [], []
         reach = 0
-        for ring, (rad, group) in enumerate(((31, inner), (55, outer))):
+        for ring, (rad, group) in enumerate(((36, inner), (62, outer))):
             if not group:
                 continue
             reach = rad
@@ -461,9 +462,10 @@ def research_map_html():
                 t = ang + math.pi + off + 2 * math.pi * j / len(group)
                 x, y = hx + rad * math.cos(t), hy + rad * math.sin(t)
                 spokes.append(f'<line x1="{hx:.1f}" y1="{hy:.1f}" x2="{x:.1f}" y2="{y:.1f}"/>')
+                xs += [x - 12, x + 12]; ys += [y - 12, y + 12]
                 label = f'{it["title"]} ({it["venue"]}, {it["year"]})'
-                shape = (f'<circle class="dot paper" cx="{x:.1f}" cy="{y:.1f}" r="9"/>' if it["kind"] == "paper"
-                         else f'<circle class="dot ring" cx="{x:.1f}" cy="{y:.1f}" r="6.5"/>')
+                shape = (f'<circle class="dot paper" cx="{x:.1f}" cy="{y:.1f}" r="10.5"/>' if it["kind"] == "paper"
+                         else f'<circle class="dot ring" cx="{x:.1f}" cy="{y:.1f}" r="7.5"/>')
                 href = item_link(it)
                 attrs = (f'data-title="{esc(it["title"])}" data-meta="{"Journal paper" if it["kind"] == "paper" else "Abstract"} · {esc(it["venue"])} · {it["year"]}"')
                 if href:
@@ -477,6 +479,10 @@ def research_map_html():
         lx, ly = hx + (reach + 24) * ux, hy + (reach + 24) * uy
         anchor = "start" if ux > 0.3 else "end" if ux < -0.3 else "middle"
         ly += 6 if abs(ux) > 0.3 else (-4 if uy < 0 else 16)
+        text = AREA_SHORT.get(a["id"], a["name"])
+        tw = len(text) * 21 * 0.56          # approx. label width at 21px
+        x0 = lx if anchor == "start" else lx - tw if anchor == "end" else lx - tw / 2
+        xs += [x0, x0 + tw]; ys += [ly - 20, ly + 6]
         parts.append(
             f'<g class="cluster a-{a["id"]}" data-area="{a["id"]}">'
             f'<line class="spoke" x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/>'
@@ -486,7 +492,10 @@ def research_map_html():
             f'<text class="cluster-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">{esc(AREA_SHORT.get(a["id"], a["name"]))}</text>'
             f'</g>')
     centre = data.get("centre", "Neurology").upper().split(" ", 1)
-    svg = (f'<svg class="wm-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Map of research areas: filled dots are journal papers, rings are conference abstracts">'
+    pad = 10
+    vx, vy = min(xs) - pad, min(ys) - pad
+    vw, vh = max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad
+    svg = (f'<svg class="wm-svg" viewBox="{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}" role="group" aria-label="Map of research areas: filled dots are journal papers, rings are conference abstracts">'
            f'{"".join(parts)}'
            f'<g class="centre"><circle cx="{CX}" cy="{CY}" r="{CR}"/>'
            + (f'<text x="{CX}" y="{CY - 4}" text-anchor="middle">{esc(centre[0])}</text>'
@@ -509,7 +518,7 @@ def research_map_html():
 def build_about(count):
     a = load("about.json")
     tabs = [
-        ("research", "Research", a.get("research"), lambda r: cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"))),
+        ("research", "Research Experience", a.get("research"), lambda r: cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"))),
         ("education", "Education", a.get("education"), lambda r: cv_item(r["period"], r["degree"], r["place"], r.get("note"), r.get("image"))),
         ("awards", "Awards", a.get("awards"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"))),
     ]
