@@ -10,6 +10,7 @@ Only uses the Python standard library, so it runs anywhere (locally or in GitHub
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -18,6 +19,15 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+
+def asset_version(name: str) -> str:
+    """Short content hash, added as ?v=... so browsers fetch a changed file straight away."""
+    return hashlib.sha1((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+
+
+CSS_V = asset_version("style.css")
+JS_V = asset_version("site.js")
 CONTENT = ROOT / "content"
 OUT = ROOT / "_site"
 STATIC_DIRS = ["assets", "images", "media"]
@@ -148,7 +158,7 @@ def page(*, path: str, title: str, description: str, body: str, active: str = ""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {THEME_BOOT}
 {ld}
 </head>
@@ -178,7 +188,7 @@ def page(*, path: str, title: str, description: str, body: str, active: str = ""
     {contact_links(contacts, "footer-icons")}
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={JS_V}" defer></script>
 </body>
 </html>
 """
