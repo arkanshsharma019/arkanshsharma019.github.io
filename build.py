@@ -407,10 +407,6 @@ AREA_SHORT = {"epilepsy": "Epilepsy", "sleep": "Sleep", "dementia": "Dementia", 
               "stroke": "Stroke", "headache": "Headache", "neuroimmunology": "Neuroimmunology", "beyond": "Beyond neurology"}
 
 
-def plural(n, word):
-    return f"{n} {word}" + ("" if n == 1 else "s")
-
-
 def item_link(it):
     if it.get("doi"):
         return f"https://doi.org/{it['doi']}"
@@ -446,9 +442,6 @@ def research_map_html():
     rows = []
     for a in areas:
         its = by_area[a["id"]]
-        n_p = sum(1 for it in its if it["kind"] == "paper")
-        n_a = len(its) - n_p
-        counts = " · ".join(x for x in (plural(n_p, "paper") if n_p else "", plural(n_a, "abstract") if n_a else "") if x)
         lis = []
         for it in sorted(its, key=lambda x: (x["kind"] != "paper", -x["year"])):
             href = item_link(it)
@@ -461,8 +454,7 @@ def research_map_html():
         rows.append(
             f'<li class="area-item a-{a["id"]}" data-area="{a["id"]}">'
             f'<button type="button" class="area-btn" aria-expanded="false" aria-controls="area-{a["id"]}">'
-            f'<span class="area-dot" aria-hidden="true"></span><span class="area-name">{esc(a["name"])}</span>'
-            f'<span class="area-count">{counts}</span></button>'
+            f'<span class="area-dot" aria-hidden="true"></span><span class="area-name">{esc(a["name"])}</span></button>'
             f'<div class="area-detail" id="area-{a["id"]}"><ul>{"".join(lis)}</ul></div></li>')
 
     # ---- map (right): centre node, one cluster per area ----
@@ -527,11 +519,10 @@ def research_map_html():
               f'<text x="{CX}" y="{CY + 14}" text-anchor="middle">{esc(centre[1])}</text>' if len(centre) > 1
               else f'<text class="solo" x="{CX}" y="{CY + 5}" text-anchor="middle">{esc(centre[0])}</text>')
            + '</g></svg>')
-    n_papers = sum(1 for it in items if it["kind"] == "paper")
     return f"""
   <section class="work-map" id="research-areas" aria-labelledby="wm-h">
     <h2 id="wm-h">What I work on</h2>
-    <p class="wm-legend"><span class="lg"><span class="lg-dot" aria-hidden="true"></span>Journal papers ({n_papers})</span><span class="lg"><span class="lg-ring" aria-hidden="true"></span>Conference abstracts ({len(items) - n_papers})</span></p>
+    <p class="wm-legend"><span class="lg"><span class="lg-dot" aria-hidden="true"></span>Journal papers</span><span class="lg"><span class="lg-ring" aria-hidden="true"></span>Conference abstracts</span></p>
     <div class="wm-grid">
       <ul class="area-list">{"".join(rows)}</ul>
       <div class="wm-map" id="wm-map">{svg}<div class="wm-tip" id="wm-tip" role="status" aria-live="polite"></div><p class="lg-hint">Click an area to see the work</p></div>
