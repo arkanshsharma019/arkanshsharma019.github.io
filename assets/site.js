@@ -219,6 +219,22 @@
     var fits = function(el, a, m){
       return (!a || el.getAttribute('data-area') === a) && (!m || el.getAttribute('data-method') === m);
     };
+    /* Own scroll, re-aimed every frame: the header shrinks on the way down, which can stop the browser's smooth scroll. */
+    var glide = 0, siteHeader = document.querySelector('header');
+    var stopGlide = function(){ cancelAnimationFrame(glide); };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function(ev){ window.addEventListener(ev, stopGlide, {passive: true}); });
+    var glideTo = function(el){
+      stopGlide();
+      var from = window.scrollY, start = null, MS = reduceMotion ? 0 : 650;
+      var step = function(now){
+        if(start === null) start = now;
+        var t = MS ? Math.min((now - start) / MS, 1) : 1;
+        var to = window.scrollY + el.getBoundingClientRect().top - siteHeader.getBoundingClientRect().bottom;
+        window.scrollTo({top: from + (to - from) * (1 - Math.pow(1 - t, 3)), behavior: 'instant'});
+        if(now - start < MS + 400) glide = requestAnimationFrame(step);  /* hold while the header settles */
+      };
+      glide = requestAnimationFrame(step);
+    };
     var choose = function(a, m){
       if(cur.area === a && cur.method === m){ a = null; m = null; }
       cur = {area: a, method: m};
@@ -237,6 +253,8 @@
       each(panel, 'li', function(li){ li.hidden = !fits(li, a, m); });
       document.getElementById('flow-close').hidden = !any;
       flowTitle.textContent = any ? [a && nameOf('area', a), m && nameOf('method', m)].filter(Boolean).join(' · ') : 'All papers and abstracts';
+      /* bring the matching papers into view */
+      if(any) glideTo(panel);
     };
     each(flow, '.flow-band', function(b){
       b.addEventListener('click', function(){ choose(b.getAttribute('data-area'), b.getAttribute('data-method')); });
