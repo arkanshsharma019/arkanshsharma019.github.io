@@ -164,7 +164,7 @@
       "title": "The prevalence of neuropsychiatric symptoms in Alzheimer's disease: an updated meta-analysis",
       "venue": "AAIC 2025",
       "year": 2025,
-      "doi": "10.1002/alz.70857",
+      "doi": "10.1002/alz70857_106948",
       "method": "ma"
     },
     {
@@ -536,6 +536,24 @@
       "year": 2026,
       "doi": "10.1177/13872877261515093",
       "method": "ma"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Trends in Alzheimer's disease and other dementias in India, 1990–2023: incidence, prevalence, and mortality analysis",
+      "venue": "Alzheimer's & Dementia (AAIC 2026)",
+      "year": 2026,
+      "doi": "10.1002/alz71970_010453",
+      "method": "gbd"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Anti-inflammatory therapies fail to improve cognition in Alzheimer's disease: evidence from randomized controlled trials",
+      "venue": "Alzheimer's & Dementia (AAIC 2026)",
+      "year": 2026,
+      "doi": "10.1002/alz71968_010519",
+      "method": "nma"
     }
   ]
 }
