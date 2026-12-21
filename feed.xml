@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Research Notes</title>
+  <link>https://arkanshsharma019.github.io/</link>
+  <description>The stories behind the papers: how Arkansh Sharma&#x27;s systematic reviews and meta-analyses in neurology went from first idea to publication.</description>
+  <language>en</language>
+  <atom:link href="https://arkanshsharma019.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Racing the Wave: Pooling the Evidence on GLP-1 Receptor Agonists in Parkinson&#x27;s Disease</title>
+    <link>https://arkanshsharma019.github.io/posts/glp1-receptor-agonists-parkinsons-nma/</link>
+    <guid isPermaLink="true">https://arkanshsharma019.github.io/posts/glp1-receptor-agonists-parkinsons-nma/</guid>
+    <pubDate>Sun, 04 Oct 2026 00:00:00 +0000</pubDate>
+    <description>Racing a wave of new GLP-1 papers in Parkinson&#x27;s disease, and how a reviewer&#x27;s push to count adverse events made ours the most complete.</description>
+  </item>
+  <item>
+    <title>From Concussion to Convulsion: Following the Brain&#x27;s Drainage Map</title>
+    <link>https://arkanshsharma019.github.io/posts/glymphatic-dysfunction-epilepsy-meta-analysis/</link>
+    <guid isPermaLink="true">https://arkanshsharma019.github.io/posts/glymphatic-dysfunction-epilepsy-meta-analysis/</guid>
+    <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate>
+    <description>Following DTI-ALPS from traumatic brain injury to epilepsy, why it is only a proxy for glymphatic function, and the journal debate I lost.</description>
+  </item>
+  <item>
+    <title>Seizing the Data: The True Burden of Headaches in Epilepsy</title>
+    <link>https://arkanshsharma019.github.io/posts/headache-burden-epilepsy-meta-analysis/</link>
+    <guid isPermaLink="true">https://arkanshsharma019.github.io/posts/headache-burden-epilepsy-meta-analysis/</guid>
+    <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
+    <description>Seventy studies, a new way to classify headache in epilepsy, and an eight-person team across time zones: headache affects two in five people with epilepsy.</description>
+  </item>
+  <item>
+    <title>From a Metro Ride to a Manuscript</title>
+    <link>https://arkanshsharma019.github.io/posts/aria-risk-monoclonal-antibodies-nma/</link>
+    <guid isPermaLink="true">https://arkanshsharma019.github.io/posts/aria-risk-monoclonal-antibodies-nma/</guid>
+    <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
+    <description>How a JAMA Neurology article read on a metro ride became a penalized likelihood network meta-analysis of ARIA across anti-amyloid antibodies.</description>
+  </item>
+</channel>
+</rss>
