@@ -11,7 +11,7 @@ The stories behind my papers: how each systematic review or meta-analysis went f
 |---|---|
 | `content/posts.json` | The list of posts: id (used in the URL), file, date, one-line summary, topics, paper title, journal, DOI |
 | `content/post1.json` … | One file per post: story title, date and body blocks |
-| `content/research.json` | The "What I work on" map on the About page: areas, then one entry per paper/abstract (area, kind `paper` or `abstract`, title, venue, year, `doi` or `url`, optional `story` = a post id, optional `"show": false` to hide) |
+| `content/research.json` | The "What I study, and how" flow on the About page: areas and methods, then one entry per paper/abstract (area, `method` = `nma`, `ma`, `gbd`, `ml` or `essay`, kind `paper` or `abstract`, title, venue, year, `doi` or `url`, optional `story` = a post id, optional `"show": false` to hide) |
 | `content/about.json` | About page: name, title line, bio, contact links, and the tabs research / education / awards / media (a research entry's optional `link` adds a small link button to the lab website after the role) (News & Media: add `period`, `title`, `place` = outlet, `note`, `url`). Logos live in `images/logos/` as trimmed square PNGs on a transparent background. Harvard, Yale and UZH are public-domain versions from Wikimedia Commons (Harvard_University_shield.svg, Yale_University_Shield_1.svg, Uni_Zuerich_Siegel.svg). The news logos come from the outlets' own sites (DocWire's share image, stacked into two lines; Amar Ujala's app icon). Neuromatch and Father Agnel logos come from their own websites |
 | `content/site.json` | Site name, address, description, and the Google Search Console code |
 | `images/`, `media/` | Pictures, logos, the home-page video and its poster frame |
@@ -53,12 +53,12 @@ Then open http://localhost:8000.
 - To verify ownership in Google Search Console, put the code from the "HTML tag" method into `"google_site_verification"` in `content/site.json`, then push.
 - Old links (`/Research-Blog/#post/...`) are sent to the new pages by the small `Research-Blog` redirect repo and by `assets/site.js`.
 
-## Research map ("What I work on", About page)
+## Research flow ("What I study, and how", About page)
 
-Areas are sorted A–Z by name automatically (in `build.py`), with "Beyond neurology" always last; the map goes clockwise from the top in the same order.
+Areas are sorted A–Z by name automatically (in `build.py`), with "Beyond neurology" always last. Methods are drawn in the order of `methods` in the JSON. A band is as thick as the number of papers and abstracts it holds.
 
 Built from `content/research.json` (8 areas; 21 journal papers, 30 abstracts from the October 2026 CV, including GBD work: the three Lancet collaborator papers and the lymphoma abstract under Beyond neurology, the MS, epilepsy and headache GBD abstracts in their own areas).
-To add work: add one entry to `items` and push. The map, counts and lists redraw themselves.
+To add work: add one entry to `items` (with its `area` and `method`) and push. The flow and lists redraw themselves; the build stops with a message if `method` is missing.
 Kind `paper` = filled dot, `abstract` = ring. Every DOI was checked against Crossref (Dec 2026).
 
 Four DOIs in the October 2026 CV are wrong; the site uses the correct ones found on Crossref (update the CV too):

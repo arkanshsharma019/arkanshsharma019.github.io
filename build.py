@@ -414,122 +414,95 @@ def item_link(it):
     return it.get("url")
 
 
+def flow_svg(areas, methods, items, cls, W, H, x0, x1, gap, short, wrap):
+    """One flow drawing: topics on the left, methods on the right, bands as thick as the amount of work."""
+    n = len(items)
+    unit = (H - gap * (len(areas) - 1)) / n
+    gap_r = (H - unit * n) / max(len(methods) - 1, 1)
+    BAR = 10
+    count = lambda a, m: sum(1 for it in items if it["area"] == a and it["method"] == m)
+
+    def label(x, y, text, anchor):
+        words = text.split(" ")
+        lines = [text]
+        if wrap and len(text) > 14 and len(words) > 1:      # split near the middle on phones
+            k = min(range(1, len(words)), key=lambda c: abs(len(" ".join(words[:c])) - len(" ".join(words[c:]))))
+            lines = [" ".join(words[:k]), " ".join(words[k:])]
+        y -= (len(lines) - 1) * 0.6 * wrap
+        spans = "".join(f'<tspan x="{x}" dy="{"0.35em" if q == 0 else f"{wrap * 1.2:.1f}"}">{esc(t)}</tspan>' for q, t in enumerate(lines))
+        return f'<text x="{x}" y="{y:.1f}" text-anchor="{anchor}">{spans}</text>'
+
+    nodes, bands, start = [], [], {}
+    y = 0.0
+    for m in methods:
+        h = unit * sum(count(a["id"], m["id"]) for a in areas)
+        start[m["id"]] = y
+        nodes.append(f'<g class="flow-node flow-method" data-method="{m["id"]}" role="button" tabindex="0" aria-pressed="false" aria-label="{esc(m["name"])}">'
+                     f'<rect class="flow-hit" x="{x1}" y="{y - gap_r / 2:.1f}" width="{W - x1}" height="{h + gap_r:.1f}"/>'
+                     f'<rect class="flow-bar" x="{x1}" y="{y:.1f}" width="{BAR}" height="{h:.1f}"/>{label(x1 + BAR + 10, y + h / 2, m["name"], "start")}</g>')
+        y += h + gap_r
+    y = 0.0
+    for a in areas:
+        top = y
+        for m in methods:
+            t = unit * count(a["id"], m["id"])
+            if not t:
+                continue
+            q, r = top, start[m["id"]]
+            c, e, f = (x0 + x1) / 2, x0 + 1.5, x1 - 1.5
+            bands.append(f'<path class="flow-band a-{a["id"]}" data-area="{a["id"]}" data-method="{m["id"]}" '
+                         f'd="M{e} {q + .6:.1f}C{c} {q + .6:.1f} {c} {r + .6:.1f} {f} {r + .6:.1f}V{r + t - .6:.1f}C{c} {r + t - .6:.1f} {c} {q + t - .6:.1f} {e} {q + t - .6:.1f}Z"/>')
+            top += t
+            start[m["id"]] += t
+        h = top - y
+        name = AREA_SHORT.get(a["id"], a["name"]) if short else a["name"]
+        nodes.append(f'<g class="flow-node flow-area a-{a["id"]}" data-area="{a["id"]}" role="button" tabindex="0" aria-pressed="false" aria-label="{esc(a["name"])}">'
+                     f'<rect class="flow-hit" x="0" y="{y - gap / 2:.1f}" width="{x0}" height="{h + gap:.1f}"/>'
+                     f'<rect class="flow-bar" x="{x0 - BAR}" y="{y:.1f}" width="{BAR}" height="{h:.1f}"/>{label(x0 - BAR - 10, y + h / 2, name, "end")}</g>')
+        y += h + gap
+    return (f'<svg class="flow-svg {cls}" viewBox="0 -8 {W} {H + 16}" role="group" aria-label="Flow from research topics to the methods used">'
+            f'<g class="flow-bands">{"".join(bands)}</g>{"".join(nodes)}</svg>')
+
+
 def research_map_html():
-    """'What I work on': area list + radial network map, drawn from content/research.json."""
+    """'What I study, and how': topics flowing into methods, drawn from content/research.json."""
     path = CONTENT / "research.json"
     if not path.exists():
         return ""
     data = json.loads(path.read_text(encoding="utf-8"))
-    areas = data["areas"]
     items = [it for it in data["items"] if it.get("show", True)]
-    for idx, it in enumerate(items):
-        it["_i"] = idx
-    by_area = {a["id"]: [it for it in items if it["area"] == a["id"]] for a in areas}
+    known = {m["id"] for m in data["methods"]}
+    for it in items:
+        if it.get("method") not in known:
+            raise SystemExit(f'research.json: add a "method" ({", ".join(sorted(known))}) to: {it["title"]}')
+    methods = [m for m in data["methods"] if any(it["method"] == m["id"] for it in items)]
     # A–Z by name; "Beyond neurology" always last
-    areas = sorted((a for a in areas if by_area[a["id"]]), key=lambda a: (a["id"] == "beyond", a["name"].lower()))
+    areas = sorted((a for a in data["areas"] if any(it["area"] == a["id"] for it in items)),
+                   key=lambda a: (a["id"] == "beyond", a["name"].lower()))
     posts_by_id = {p["id"]: p for p in load_posts()}
-    stories = {k: p["url"] for k, p in posts_by_id.items()}
 
-    def story_thumb(it):
-        p = posts_by_id.get(it.get("story"))
-        if not p or not p.get("image"):
-            return ""
-        t = "images/thumbs/" + Path(p["image"]).stem + ".jpg"
-        src = t if (ROOT / t).exists() else p["image"]
-        return f'<a class="area-thumb" href="{p["url"]}" tabindex="-1" aria-hidden="true">{img_tag(src, "", "")}</a>'
-
-
-    # ---- list (left) ----
-    rows = []
+    lis = []
     for a in areas:
-        its = by_area[a["id"]]
-        lis = []
-        for it in sorted(its, key=lambda x: (x["kind"] != "paper", -x["year"])):
+        for it in sorted((x for x in items if x["area"] == a["id"]), key=lambda x: (x["kind"] != "paper", -x["year"])):
             href = item_link(it)
             title = f'<a href="{esc(href)}" target="_blank" rel="noopener">{esc(it["title"])}</a>' if href else esc(it["title"])
-            story = f' <a class="area-story" href="{stories[it["story"]]}">Read the story →</a>' if it.get("story") in stories else ""
+            post = posts_by_id.get(it.get("story"))
+            story = f' <a class="area-story" href="{post["url"]}">Read the story →</a>' if post else ""
             kind = "Journal" if it["kind"] == "paper" else "Abstract"
-            th = story_thumb(it)
-            lis.append(f'<li class="k-{it["kind"]}{" has-thumb" if th else ""}"><span class="area-li-mark" aria-hidden="true"></span><div>{title}'
-                       f'<span class="area-li-meta">{kind} · {esc(it["venue"])} · {it["year"]}</span>{story}</div>{th}</li>')
-        rows.append(
-            f'<li class="area-item a-{a["id"]}" data-area="{a["id"]}">'
-            f'<button type="button" class="area-btn" aria-expanded="false" aria-controls="area-{a["id"]}">'
-            f'<span class="area-dot" aria-hidden="true"></span><span class="area-name">{esc(a["name"])}</span></button>'
-            f'<div class="area-detail" id="area-{a["id"]}"><ul>{"".join(lis)}</ul></div></li>')
-
-    # ---- map (right): centre node, one cluster per area ----
-    W, H, CX, CY, R, CR = 900, 740, 450, 370, 245, 66
-    parts = []
-    n = len(areas)
-    xs, ys = [CX - CR, CX + CR], [CY - CR, CY + CR]   # track the drawing's extent for a tight viewBox
-    for k, a in enumerate(areas):
-        ang = math.radians(-90 + k * 360 / n)
-        ux, uy = math.cos(ang), math.sin(ang)
-        hx, hy = CX + R * ux, CY + R * uy
-        its = sorted(by_area[a["id"]], key=lambda x: x["kind"] != "paper")
-        inner, outer = its[:6], its[6:]
-        dots, spokes = [], []
-        reach = 0
-        for ring, (rad, group) in enumerate(((36, inner), (62, outer))):
-            if not group:
-                continue
-            reach = rad
-            off = math.pi / len(group) * (ring % 2)
-            for j, it in enumerate(group):
-                t = ang + math.pi + off + 2 * math.pi * j / len(group)
-                x, y = hx + rad * math.cos(t), hy + rad * math.sin(t)
-                spokes.append(f'<line x1="{hx:.1f}" y1="{hy:.1f}" x2="{x:.1f}" y2="{y:.1f}"/>')
-                xs += [x - 12, x + 12]; ys += [y - 12, y + 12]
-                label = f'{it["title"]} ({it["venue"]}, {it["year"]})'
-                shape = (f'<circle class="dot paper" cx="{x:.1f}" cy="{y:.1f}" r="10.5"/>' if it["kind"] == "paper"
-                         else f'<circle class="dot ring" cx="{x:.1f}" cy="{y:.1f}" r="7.5"/>')
-                href = item_link(it)
-                attrs = (f'data-title="{esc(it["title"])}" data-meta="{"Journal paper" if it["kind"] == "paper" else "Abstract"} · {esc(it["venue"])} · {it["year"]}"')
-                if href:
-                    dots.append(f'<a class="node" href="{esc(href)}" target="_blank" rel="noopener" {attrs} aria-label="{esc(label)}">{shape}</a>')
-                else:
-                    dots.append(f'<g class="node" tabindex="0" role="img" {attrs} aria-label="{esc(label)}">{shape}</g>')
-        # dotted spoke from the centre circle to the hub
-        sx, sy = CX + (CR + 6) * ux, CY + (CR + 6) * uy
-        ex, ey = CX + (R - reach - 10) * ux, CY + (R - reach - 10) * uy
-        # label, pushed outward past the cluster
-        lx, ly = hx + (reach + 24) * ux, hy + (reach + 24) * uy
-        anchor = "start" if ux > 0.3 else "end" if ux < -0.3 else "middle"
-        ly += 6 if abs(ux) > 0.3 else (-4 if uy < 0 else 16)
-        text = AREA_SHORT.get(a["id"], a["name"])
-        tw = len(text) * 21 * 0.56          # approx. label width at 21px
-        x0 = lx if anchor == "start" else lx - tw if anchor == "end" else lx - tw / 2
-        xs += [x0, x0 + tw]; ys += [ly - 20, ly + 6]
-        parts.append(
-            f'<g class="cluster a-{a["id"]}" data-area="{a["id"]}">'
-            f'<line class="spoke" x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/>'
-            f'<g class="links">{"".join(spokes)}</g>'
-            f'<circle class="hub" cx="{hx:.1f}" cy="{hy:.1f}" r="3.2"/>'
-            f'{"".join(dots)}'
-            f'<text class="cluster-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">{esc(AREA_SHORT.get(a["id"], a["name"]))}</text>'
-            f'</g>')
-    centre = data.get("centre", "Neurology").upper().split(" ", 1)
-    pad = 10
-    vx, vy = min(xs) - pad, min(ys) - pad
-    vw, vh = max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad
-    svg = (f'<svg class="wm-svg" viewBox="{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}" role="group" aria-label="Map of research areas: filled dots are journal papers, rings are conference abstracts">'
-           f'{"".join(parts)}'
-           f'<g class="centre"><circle cx="{CX}" cy="{CY}" r="{CR}"/>'
-           + (f'<text x="{CX}" y="{CY - 4}" text-anchor="middle">{esc(centre[0])}</text>'
-              f'<text x="{CX}" y="{CY + 14}" text-anchor="middle">{esc(centre[1])}</text>' if len(centre) > 1
-              else f'<text class="solo" x="{CX}" y="{CY + 5}" text-anchor="middle">{esc(centre[0])}</text>')
-           + '</g></svg>')
+            lis.append(f'<li class="a-{a["id"]} k-{it["kind"]}" data-area="{a["id"]}" data-method="{it["method"]}"><span class="area-li-mark" aria-hidden="true"></span>'
+                       f'<div>{title}<span class="area-li-meta">{kind} · {esc(it["venue"])} · {it["year"]}</span>{story}</div></li>')
+    wide = flow_svg(areas, methods, items, "flow-wide", 1100, 600, 304, 862, 16, False, 0)
+    small = flow_svg(areas, methods, items, "flow-small", 360, 560, 124, 270, 14, True, 12)
     return f"""
   <section class="work-map" id="research-areas" aria-labelledby="wm-h">
-    <h2 id="wm-h">What I work on</h2>
-    <p class="wm-legend"><span class="lg"><span class="lg-dot" aria-hidden="true"></span>Journal papers</span><span class="lg"><span class="lg-ring" aria-hidden="true"></span>Conference abstracts</span></p>
-    <div class="wm-grid">
-      <ul class="area-list">{"".join(rows)}</ul>
-      <div class="wm-map" id="wm-map">{svg}<div class="wm-tip" id="wm-tip" role="status" aria-live="polite"></div><p class="lg-hint">Click an area to see the work</p></div>
+    <h2 id="wm-h">What I study, and how</h2>
+    <p class="flow-hint">Choose a topic, a method or a band to see the papers.</p>
+    <div class="flow" id="flow">{wide}{small}</div>
+    <div class="flow-panel" id="flow-panel">
+      <div class="flow-head"><h3 id="flow-title" aria-live="polite">All work</h3><button type="button" class="flow-close" id="flow-close">Close</button></div>
+      <ul class="flow-list">{"".join(lis)}</ul>
     </div>
   </section>"""
-
 
 
 TAB_SHORT = {"research": "Research", "media": "Media"}   # shorter labels on phones
