@@ -219,24 +219,49 @@
     var fits = function(el, a, m){
       return (!a || el.getAttribute('data-area') === a) && (!m || el.getAttribute('data-method') === m);
     };
-    /* Own scroll, re-aimed every frame: the header shrinks on the way down, which can stop the browser's smooth scroll. */
-    var glide = 0, siteHeader = document.querySelector('header');
-    var stopGlide = function(){ cancelAnimationFrame(glide); };
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function(ev){ window.addEventListener(ev, stopGlide, {passive: true}); });
-    var glideTo = function(el){
-      stopGlide();
-      var from = window.scrollY, start = null, MS = reduceMotion ? 0 : 650;
+    /* The papers open in a sheet from the bottom; the page moves only if the sheet would cover what was chosen. */
+    var isOpen = false, backTo = null, opener = null;
+    /* Own short scroll, re-aimed every frame: the shrinking header can stop the browser's smooth scroll. */
+    var moving = 0, stopMove = function(){ cancelAnimationFrame(moving); };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function(ev){ window.addEventListener(ev, stopMove, {passive: true}); });
+    var nudge = function(el){
+      stopMove();
+      var over = function(){ return el.getBoundingClientRect().bottom + 16 - (window.innerHeight - panel.offsetHeight); };
+      if(over() <= 0) return;
+      var from = window.scrollY, start = null, MS = reduceMotion ? 0 : 300;
       var step = function(now){
         if(start === null) start = now;
         var t = MS ? Math.min((now - start) / MS, 1) : 1;
-        var to = window.scrollY + el.getBoundingClientRect().top - siteHeader.getBoundingClientRect().bottom;
-        window.scrollTo({top: from + (to - from) * (1 - Math.pow(1 - t, 3)), behavior: 'instant'});
-        if(now - start < MS + 400) glide = requestAnimationFrame(step);  /* hold while the header settles */
+        window.scrollTo({top: from + (window.scrollY + over() - from) * (1 - Math.pow(1 - t, 3)), behavior: 'instant'});
+        if(now - start < MS + 400) moving = requestAnimationFrame(step);  /* hold while the header settles */
       };
-      glide = requestAnimationFrame(step);
+      moving = requestAnimationFrame(step);
     };
-    var choose = function(a, m){
-      if(cur.area === a && cur.method === m){ a = null; m = null; }
+    var openPanel = function(from){
+      if(!isOpen){ backTo = window.scrollY; opener = from; }
+      isOpen = true;
+      document.documentElement.classList.add('papers-open');
+      panel.querySelector('.flow-list').scrollTop = 0;
+      /* sheet: if it would cover what was tapped, move up just enough to keep it in sight */
+      if(from && flow.contains(from)){
+        nudge(from);
+      }
+    };
+    var closePanel = function(byKey){
+      if(!isOpen) return;
+      isOpen = false;
+      stopMove();
+      paint(null, null);
+      document.documentElement.classList.remove('papers-open');
+      window.scrollTo({top: backTo, behavior: 'instant'});
+      if(byKey && opener) opener.focus({preventScroll: true});
+    };
+    var choose = function(a, m, from){
+      if(isOpen && cur.area === a && cur.method === m){ closePanel(); return; }
+      paint(a, m);
+      openPanel(from);
+    };
+    var paint = function(a, m){
       cur = {area: a, method: m};
       var any = !!(a || m), seenA = {}, seenM = {};
       flow.classList.toggle('has-focus', any);
@@ -250,24 +275,30 @@
         n.classList.toggle('is-on', !!(na ? seenA[na] : seenM[nm]));
         n.setAttribute('aria-pressed', any && (na ? na === a : nm === m) ? 'true' : 'false');
       });
+      if(!isOpen && !any) return;
       each(panel, 'li', function(li){ li.hidden = !fits(li, a, m); });
-      document.getElementById('flow-close').hidden = !any;
       flowTitle.textContent = any ? [a && nameOf('area', a), m && nameOf('method', m)].filter(Boolean).join(' · ') : 'All papers and abstracts';
-      /* bring the matching papers into view */
-      if(any) glideTo(panel);
     };
     each(flow, '.flow-band', function(b){
-      b.addEventListener('click', function(){ choose(b.getAttribute('data-area'), b.getAttribute('data-method')); });
+      b.addEventListener('click', function(){ choose(b.getAttribute('data-area'), b.getAttribute('data-method'), b); });
     });
     each(flow, '.flow-node', function(n){
       var a = n.getAttribute('data-area'), m = n.getAttribute('data-method');
       var near = function(on){ each(flow, '.flow-band', function(b){ b.classList.toggle('is-near', on && fits(b, a, m)); }); };
-      n.addEventListener('click', function(){ choose(a, m); });
-      n.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(a, m); } });
+      n.addEventListener('click', function(){ choose(a, m, n); });
+      n.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(a, m, n); } });
       n.addEventListener('mouseenter', function(){ near(true); });
       n.addEventListener('mouseleave', function(){ near(false); });
     });
-    document.getElementById('flow-close').addEventListener('click', function(){ choose(null, null); });
+    var showAll = document.getElementById('flow-all');
+    showAll.addEventListener('click', function(){
+      openPanel(showAll); paint(null, null);
+    });
+    document.getElementById('flow-close').addEventListener('click', function(e){ closePanel(e.detail === 0); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePanel(true); });
+    document.addEventListener('click', function(e){
+      if(isOpen && !panel.contains(e.target) && !e.target.closest('.flow-node, .flow-band, .flow-all')) closePanel();
+    });
   }
 
   /* ---- copy / share link ---- */

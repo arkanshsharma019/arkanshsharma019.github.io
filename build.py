@@ -496,10 +496,10 @@ def research_map_html():
     return f"""
   <section class="work-map" id="research-areas" aria-labelledby="wm-h">
     <h2 id="wm-h">What I study, and how</h2>
-    <p class="flow-hint">Choose a topic, a method or a band to filter the papers below.</p>
+    <div class="flow-hint"><p>Choose a topic, a method or a band to see the papers.</p><button type="button" class="flow-all" id="flow-all" aria-controls="flow-panel">See all papers</button></div>
     <div class="flow" id="flow">{wide}{small}</div>
-    <div class="flow-panel" id="flow-panel">
-      <div class="flow-head"><h3 id="flow-title" aria-live="polite">All papers and abstracts</h3><button type="button" class="flow-close" id="flow-close" hidden>Show all</button></div>
+    <div class="flow-panel" id="flow-panel" role="region" aria-labelledby="flow-title">
+      <div class="flow-head"><h3 id="flow-title" aria-live="polite">All papers and abstracts</h3><button type="button" class="flow-close" id="flow-close" aria-label="Close the list of papers"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <ul class="flow-list">{"".join(lis)}</ul>
     </div>
   </section>"""
