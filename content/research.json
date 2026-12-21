@@ -549,6 +549,24 @@
     {
       "area": "dementia",
       "kind": "abstract",
+      "title": "Long-term trends in Alzheimer's disease and dementia burden in the United Kingdom, 1990–2023: an analysis of Global Burden of Disease data",
+      "venue": "Alzheimer's & Dementia (AAIC 2026)",
+      "year": 2026,
+      "doi": "10.1002/alz71970_010743",
+      "method": "gbd"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
+      "title": "Trends in incidence, prevalence, and mortality of Alzheimer's disease and other dementias in the United States, 1990–2023",
+      "venue": "Alzheimer's & Dementia (AAIC 2026)",
+      "year": 2026,
+      "doi": "10.1002/alz71970_009977",
+      "method": "gbd"
+    },
+    {
+      "area": "dementia",
+      "kind": "abstract",
       "title": "Anti-inflammatory therapies fail to improve cognition in Alzheimer's disease: evidence from randomized controlled trials",
       "venue": "Alzheimer's & Dementia (AAIC 2026)",
       "year": 2026,
