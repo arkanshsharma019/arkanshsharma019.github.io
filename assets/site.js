@@ -36,7 +36,7 @@
     });
   }
 
-  /* ---- sliding pill under the active tab (nav + About tabs) ---- */
+  /* ---- sliding pill under the active tab (nav) ---- */
   function placePill(container, pill, el, animate){
     if(!container || !pill || !el) return;
     if(!animate) pill.style.transition = 'none';
@@ -134,40 +134,6 @@
     window.addEventListener('resize', req, {passive:true});
   }
 
-  /* ---- About page tabs ---- */
-  var tabs = document.querySelector('.cv-tabs');
-  if(tabs){
-    var tabPill = tabs.querySelector('.cv-tab-pill');
-    var buttons = Array.prototype.slice.call(tabs.querySelectorAll('.cv-tab'));
-    var select = function(btn, animate, focus){
-      buttons.forEach(function(b){
-        var on = b === btn;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(b.getAttribute('aria-controls'));
-        if(panel) panel.classList.toggle('active', on);
-      });
-      placePill(tabs, tabPill, btn, animate);
-      if(animate){ btn.classList.add('activating'); setTimeout(function(){ btn.classList.remove('activating'); }, 340); }
-      if(focus) btn.focus();
-    };
-    buttons.forEach(function(b, i){
-      b.addEventListener('click', function(){ select(b, true); });
-      b.addEventListener('keydown', function(e){
-        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
-        if(j === null) return;
-        e.preventDefault();
-        select(buttons[(j + buttons.length) % buttons.length], true, true);
-      });
-    });
-    var first = tabs.querySelector('.cv-tab.active') || buttons[0];
-    if(first) select(first, false);
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
-      placePill(tabs, tabPill, tabs.querySelector('.cv-tab.active'), false);
-    });
-  }
-
   /* ---- archive: filter papers by topic (?topic=epilepsy is shareable) ---- */
   var chipBox = document.querySelector('.chips');
   if(chipBox){
@@ -206,6 +172,43 @@
     });
   }
 
+  /* ---- About: side tabs (each has its own address, e.g. /about/#work) ---- */
+  var sideTabs = Array.prototype.slice.call(document.querySelectorAll('.side-tab'));
+  if(sideTabs.length){
+    var openTab = function(btn, focus){
+      sideTabs.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).classList.toggle('active', on);
+      });
+      if(focus) btn.focus();
+    };
+    var pick = function(btn, focus){
+      openTab(btn, focus);
+      history.replaceState(null, '', btn === sideTabs[0] ? location.pathname : '#' + btn.id.slice(4));
+      /* if the reader is far down a long section, bring the new one into view */
+      var main = document.querySelector('.about'), top = main.getBoundingClientRect().top;
+      if(top < -40 && getComputedStyle(main).display === 'grid') window.scrollTo({top: 0, behavior: reduceMotion ? 'auto' : 'smooth'});
+    };
+    var fromHash = function(){
+      var btn = document.getElementById('tab-' + location.hash.slice(1));
+      if(btn) openTab(btn);
+    };
+    sideTabs.forEach(function(b, i){
+      b.addEventListener('click', function(){ pick(b); });
+      b.addEventListener('keydown', function(e){
+        var d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+        if(!d) return;
+        e.preventDefault();
+        pick(sideTabs[(i + d + sideTabs.length) % sideTabs.length], true);
+      });
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
   /* ---- About: research flow (topic / method / band -> papers) ---- */
   var flow = document.getElementById('flow');
   if(flow){
@@ -232,8 +235,8 @@
         n.setAttribute('aria-pressed', any && (na ? na === a : nm === m) ? 'true' : 'false');
       });
       each(panel, 'li', function(li){ li.hidden = !fits(li, a, m); });
-      panel.classList.toggle('open', any);
-      if(any) flowTitle.textContent = [a && nameOf('area', a), m && nameOf('method', m)].filter(Boolean).join(' · ');
+      document.getElementById('flow-close').hidden = !any;
+      flowTitle.textContent = any ? [a && nameOf('area', a), m && nameOf('method', m)].filter(Boolean).join(' · ') : 'All papers and abstracts';
     };
     each(flow, '.flow-band', function(b){
       b.addEventListener('click', function(){ choose(b.getAttribute('data-area'), b.getAttribute('data-method')); });

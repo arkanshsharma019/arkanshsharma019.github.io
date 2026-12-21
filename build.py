@@ -383,24 +383,24 @@ def build_post(p, older, newer, count):
                 image=p["image"], og_type="article", jsonld=jsonld, body_class="is-post", post_count=count)
 
 
-LINK_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
-             'stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>'
-             '<path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>')
+def cv_item(period, title, place, note, image, url=None):
+    logo = f'<span class="cv-logo">{img_tag(image, "", "")}</span>' if image else "<span></span>"
+    head = f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(title)}</a>' if url else esc(title)
+    return (f'<li>{logo}<div><h3>{head}</h3><p>{esc(place)}</p><time>{esc(period)}</time>'
+            + (f'<p class="cv-note">{esc(note)}</p>' if note else "") + "</div></li>")
 
 
-def cv_item(period, title, place, note, image, url=None, site=None):
-    logo = (f'<span class="cv-logo">{img_tag(image, f"{place} logo", "")}</span>') if image else ""
-    link = f'<a class="cv-link" href="{esc(url)}" target="_blank" rel="noopener">Read the article →</a>' if url else ""
-    return f"""
-      <div class="cv-item">
-        <div class="cv-period">{logo}<span>{esc(period)}</span></div>
-        <div>
-          <h3>{esc(title)}{f' <a class="cv-site" href="{esc(site)}" target="_blank" rel="noopener" aria-label="{esc(place.split(",")[0])} website" title="{esc(place.split(",")[0])} website">{LINK_ICON}</a>' if site else ''}</h3>
-          <p class="cv-place">{esc(place)}</p>
-          {f'<p class="cv-note">{esc(note)}</p>' if note else ''}
-          {link}
-        </div>
-      </div>"""
+def cv_group(label, rows):
+    return f'<section class="cv-group"><h2>{esc(label)}</h2><ul>{"".join(rows)}</ul></section>' if rows else ""
+
+
+def lab_item(r):
+    """Research entry: the lab name leads, then role and institution."""
+    lab = r.get("lab")
+    if not lab:
+        return cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"), r.get("link"))
+    place = r["place"].removeprefix(lab).lstrip(", ")
+    return cv_item(r["period"], lab, f'{r["role"]}, {place}', r.get("note"), r.get("image"), r.get("link"))
 
 
 # ---------------------------------------------------------------- research map (About page)
@@ -491,62 +491,52 @@ def research_map_html():
             kind = "Journal" if it["kind"] == "paper" else "Abstract"
             lis.append(f'<li class="a-{a["id"]} k-{it["kind"]}" data-area="{a["id"]}" data-method="{it["method"]}"><span class="area-li-mark" aria-hidden="true"></span>'
                        f'<div>{title}<span class="area-li-meta">{kind} · {esc(it["venue"])} · {it["year"]}</span>{story}</div></li>')
-    wide = flow_svg(areas, methods, items, "flow-wide", 1100, 600, 304, 862, 16, False, 0)
+    wide = flow_svg(areas, methods, items, "flow-wide", 1100, 600, 320, 866, 16, False, 0)
     small = flow_svg(areas, methods, items, "flow-small", 360, 560, 124, 270, 14, True, 12)
     return f"""
   <section class="work-map" id="research-areas" aria-labelledby="wm-h">
     <h2 id="wm-h">What I study, and how</h2>
-    <p class="flow-hint">Choose a topic, a method or a band to see the papers.</p>
+    <p class="flow-hint">Choose a topic, a method or a band to filter the papers below.</p>
     <div class="flow" id="flow">{wide}{small}</div>
     <div class="flow-panel" id="flow-panel">
-      <div class="flow-head"><h3 id="flow-title" aria-live="polite">All work</h3><button type="button" class="flow-close" id="flow-close">Close</button></div>
+      <div class="flow-head"><h3 id="flow-title" aria-live="polite">All papers and abstracts</h3><button type="button" class="flow-close" id="flow-close" hidden>Show all</button></div>
       <ul class="flow-list">{"".join(lis)}</ul>
     </div>
   </section>"""
 
 
-TAB_SHORT = {"research": "Research", "media": "Media"}   # shorter labels on phones
-
-
-def tab_label(key, label):
-    short = TAB_SHORT.get(key)
-    if not short:
-        return esc(label)
-    return f'<span class="l-long">{esc(label)}</span><span class="l-short">{esc(short)}</span>'
-
-
 def build_about(count):
     a = load("about.json")
-    tabs = [
-        ("research", "Research Experience", a.get("research"), lambda r: cv_item(r["period"], r["role"], r["place"], r.get("note"), r.get("image"), site=r.get("link"))),
-        ("education", "Education", a.get("education"), lambda r: cv_item(r["period"], r["degree"], r["place"], r.get("note"), r.get("image"))),
-        ("awards", "Awards", a.get("awards"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"))),
-        ("media", "News & Media", a.get("media"), lambda r: cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"), r.get("url"))),
-    ]
-    tabs = [t for t in tabs if t[2]]
-    tab_buttons = "".join(
-        f'<button type="button" class="cv-tab{" active" if i == 0 else ""}" role="tab" id="tab-{k}" aria-controls="panel-{k}" '
-        f'aria-selected="{"true" if i == 0 else "false"}"><span class="tab-label">{tab_label(k, lbl)}</span></button>'
-        for i, (k, lbl, _, _) in enumerate(tabs))
-    panels = "".join(
-        f'<section class="cv-panel{" active" if i == 0 else ""}" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}">'
-        f'<h2 class="cv-panel-title">{lbl}</h2>{"".join(fn(x) for x in data)}</section>'
-        for i, (k, lbl, data, fn) in enumerate(tabs))
     photo = img_tag(a["photo"], f"Portrait of {a['name']}", "profile-photo", lazy=False) if a.get("photo") else ""
+    bio = f'<p class="profile-bio">{esc(a.get("bio", ""))}</p>{contact_links(a.get("contacts"))}'
+    # One tab per section, in this order; a section with no entries gets no tab.
+    sections = [
+        ("me", "About", bio),
+        ("experience", "Experience", cv_group("Research experience", [lab_item(r) for r in a.get("research", [])])),
+        ("work", "My Work", research_map_html()),
+        ("education", "Education", cv_group("Education", [cv_item(r["period"], r["degree"], r["place"], r.get("note"), r.get("image")) for r in a.get("education", [])])),
+        ("awards", "Awards", cv_group("Awards", [cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image")) for r in a.get("awards", [])])),
+        ("news", "News", cv_group("News & media", [cv_item(r["period"], r["title"], r["place"], r.get("note"), r.get("image"), r.get("url")) for r in a.get("media", [])])),
+    ]
+    sections = [x for x in sections if x[2]]
+    tabs = "".join(f'<button type="button" role="tab" class="side-tab{" active" if n == 0 else ""}" id="tab-{k}" aria-controls="panel-{k}" '
+                   f'aria-selected="{"true" if n == 0 else "false"}" tabindex="{0 if n == 0 else -1}">{esc(label)}</button>'
+                   for n, (k, label, _) in enumerate(sections))
+    panels = "".join(f'<div class="side-panel{" active" if n == 0 else ""}" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}">{html}</div>'
+                     for n, (k, _, html) in enumerate(sections))
     body = f"""
 <section class="wrap page-top about">
-  <div class="profile-row">
+  <div class="about-side">
     {photo}
-    <div class="profile-info">
+    <div class="side-tabs" role="tablist" aria-orientation="vertical" aria-label="About sections">{tabs}</div>
+  </div>
+  <div class="about-main">
+    <header class="profile-head">
       <h1>{esc(a['name'])}</h1>
       {f'<p class="profile-title">{esc(a["title"])}</p>' if a.get('title') else ''}
-      <p>{esc(a.get('bio', ''))}</p>
-      {contact_links(a.get('contacts'))}
-    </div>
+    </header>
+    {panels}
   </div>
-  {research_map_html()}
-  <div class="cv-tabs" role="tablist" aria-label="CV sections"><span class="cv-tab-pill" aria-hidden="true"></span>{tab_buttons}</div>
-  {panels}
 </section>"""
     same_as = [c["href"] for c in a.get("contacts", []) if c["href"].startswith("http")]
     jsonld = {
